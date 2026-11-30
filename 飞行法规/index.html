@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>飞行法规题库（2026）</title>
+<style>
+  :root{
+    --bg:#f3f5fb; --card:#ffffff; --ink:#151b26; --dim:#6b7686; --faint:#8b95a5;
+    --line:#e5e9f2; --soft:#f2f5fb;
+    --brand:#4557f5; --brand2:#7a4dff; --brandsoft:rgba(69,87,245,.10);
+    --ok:#0f9d63; --okbg:#eafaf1; --okline:#0f9d63;
+    --bad:#e0342f; --badbg:#fdedec; --badline:#e0342f;
+    --star:#f0a92c; --memo:#a25b00; --memobg:#fff7e5; --memoline:#f0b429;
+    --shadow:0 12px 30px -14px rgba(21,32,64,.20), 0 2px 6px rgba(21,32,64,.04);
+    --shadow-sm:0 2px 8px rgba(21,32,64,.06);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d1117; --card:#161c25; --ink:#e8edf5; --dim:#94a1b2; --faint:#7c8899;
+    --line:#242e3a; --soft:#1d242f;
+    --brand:#6d84ff; --brand2:#9a7bff; --brandsoft:rgba(109,132,255,.16);
+    --ok:#3fce93; --okbg:#12291f; --okline:#3fce93;
+    --bad:#ff7169; --badbg:#2c1818; --badline:#ff7169;
+    --star:#f5c451; --memo:#f2c477; --memobg:#2a2314; --memoline:#c08a2a;
+    --shadow:0 14px 34px -18px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.35);
+    --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+  }
+  @media (prefers-color-scheme: dark){
+    :root[data-theme="auto"]{
+      --bg:#0d1117; --card:#161c25; --ink:#e8edf5; --dim:#94a1b2; --faint:#7c8899;
+      --line:#242e3a; --soft:#1d242f;
+      --brand:#6d84ff; --brand2:#9a7bff; --brandsoft:rgba(109,132,255,.16);
+      --ok:#3fce93; --okbg:#12291f; --okline:#3fce93;
+      --bad:#ff7169; --badbg:#2c1818; --badline:#ff7169;
+      --star:#f5c451; --memo:#f2c477; --memobg:#2a2314; --memoline:#c08a2a;
+      --shadow:0 14px 34px -18px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.35);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.65 "PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body::before{
+    content:""; position:fixed; inset:-20% -10% auto -10%; height:520px; z-index:-1;
+    background:
+      radial-gradient(48% 46% at 18% 10%, rgba(69,87,245,.20), transparent 70%),
+      radial-gradient(46% 44% at 86% 0%, rgba(122,77,255,.18), transparent 70%);
+    filter:blur(6px); pointer-events:none;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+
+  /* ---------- 顶部 ---------- */
+  .hero{
+    position:relative; overflow:hidden; border-radius:24px; padding:20px 20px 18px;
+    color:#fff; background:linear-gradient(135deg,#3f56f0 0%,#6a4cf6 52%,#9b4df3 100%);
+    box-shadow:0 20px 44px -22px rgba(84,72,240,.75);
+  }
+  .hero::after{
+    content:""; position:absolute; right:-70px; top:-90px; width:260px; height:260px;
+    background:radial-gradient(circle,rgba(255,255,255,.28),transparent 62%); border-radius:50%;
+  }
+  .hero-top{display:flex; align-items:flex-start; gap:10px; position:relative; z-index:1}
+  h1{font-size:21px; margin:0; font-weight:750; letter-spacing:.6px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  h1 span{font-size:12px; font-weight:400; opacity:.82; letter-spacing:.4px}
+  .hero-sub{margin:4px 0 0; font-size:12.5px; opacity:.8; letter-spacing:.3px}
+  .kpills{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; position:relative; z-index:1}
+  .kpill{
+    display:flex; align-items:baseline; gap:5px; font-size:11.5px; letter-spacing:.3px;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.20);
+    padding:6px 11px; border-radius:999px; backdrop-filter:blur(6px);
+  }
+  .kpill b{font-size:15px; font-weight:700; letter-spacing:0; font-variant-numeric:tabular-nums}
+  .kpill i{font-style:normal; opacity:.65}
+  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.26);margin-top:14px;overflow:hidden;position:relative;z-index:1}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:#fff;
+    box-shadow:0 0 12px rgba(255,255,255,.65); transition:width .35s ease}
+
+  /* ---------- 工具条 ---------- */
+  .toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 10px;
+  }
+  select,input[type="search"],button{
+    font:inherit; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:12px; padding:9px 12px; cursor:pointer;
+    box-shadow:var(--shadow-sm); transition:border-color .16s, box-shadow .16s, transform .12s;
+  }
+  select:hover,input[type="search"]:hover,button:hover{border-color:var(--brand)}
+  input[type="search"]{cursor:text; flex:1; min-width:130px}
+  select.theme{margin-left:auto; flex:0 0 auto}
+  .toolbar #reset{flex:0 0 auto;padding:9px 14px}
+  select{-webkit-appearance:none; appearance:none; padding-right:26px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+    background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+  button:active{transform:translateY(1px)}
+  button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;
+    box-shadow:0 8px 18px -10px rgba(84,72,240,.85)}
+  button.ghost{background:transparent;box-shadow:none}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .chips button{padding:7px 13px;font-size:13.5px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim);cursor:pointer;user-select:none}
+  .chk input{accent-color:var(--brand);width:15px;height:15px;margin:0}
+  .grow{flex:1}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:20px 18px 16px; box-shadow:var(--shadow);
+  }
+  .card.anim{animation:rise .28s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .meta{display:flex;gap:7px;align-items:center;font-size:11.5px;color:var(--dim);margin-bottom:12px;flex-wrap:wrap}
+  .tag{background:var(--soft);border-radius:999px;padding:3px 9px;letter-spacing:.2px}
+  .tag.t{color:var(--brand);background:var(--brandsoft);font-weight:600}
+  .tag.memo{color:var(--memo);background:var(--memobg);border:1px solid var(--memoline);
+    font-weight:600;display:inline-flex;align-items:center;gap:4px}
+  .tag.memo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--memoline)}
+  .star{margin-left:auto;background:transparent;border:0;box-shadow:none;font-size:20px;line-height:1;padding:2px 6px;color:var(--faint)}
+  .star.on{color:var(--star);text-shadow:0 0 12px rgba(240,169,44,.45)}
+.wb{margin-left:-2px;background:transparent;border:1px solid var(--line);box-shadow:none;
+  border-radius:999px;padding:3px 10px;font-size:11.5px;color:var(--dim);line-height:1.4}
+.wb:hover{border-color:var(--badline);color:var(--bad);background:var(--badbg)}
+.wb.on{color:var(--bad);border-color:var(--badline);background:var(--badbg);font-weight:600}
+
+  .memotip{
+    display:flex; gap:8px; align-items:flex-start; margin:0 0 14px;
+    padding:10px 12px; border-radius:12px; font-size:12.8px; line-height:1.6;
+    color:var(--memo); background:var(--memobg); border-left:3px solid var(--memoline);
+  }
+  .memotip b{font-weight:700}
+
+  .stem{font-size:17.5px;line-height:1.8;margin:2px 0 16px;font-weight:500;letter-spacing:.25px;white-space:pre-wrap}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+    padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);
+    font-size:15.5px;line-height:1.65;box-shadow:none;
+  }
+  .opt:hover:not([disabled]){border-color:var(--brand);transform:translateX(2px);box-shadow:0 8px 20px -14px rgba(69,87,245,.7)}
+  .opt .k{
+    flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);
+    display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--dim);
+    margin-top:0; transition:background .16s,color .16s;
+  }
+  .opt .txt{flex:1}
+  .opt.sel{border-color:var(--brand);background:var(--brandsoft);box-shadow:0 0 0 3px var(--brandsoft)}
+  .opt.sel .k{background:var(--brand);color:#fff}
+  .opt.right{border-color:var(--okline);background:var(--okbg);box-shadow:none}
+  .opt.right .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--badline);background:var(--badbg)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.right::after{content:"✓";margin-left:6px;color:var(--ok);font-weight:800;align-self:center}
+  .opt.wrong::after{content:"✕";margin-left:6px;color:var(--bad);font-weight:800;align-self:center}
+  .opt .memoflag{
+    flex:0 0 auto;align-self:center;margin-left:4px;padding:1px 7px;border-radius:999px;
+    font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+    color:var(--memo);background:var(--memobg);border:1px solid var(--memoline);
+  }
+  .opt[disabled]{cursor:default;opacity:1}
+
+  .fb{margin-top:14px;font-size:14.5px;min-height:22px;line-height:1.7}
+  .fb .ok,.fb .bad{display:inline-flex;align-items:center;gap:6px;font-weight:700;
+    padding:3px 10px;border-radius:999px;font-size:13.5px}
+  .fb .ok{color:var(--ok);background:var(--okbg)}
+  .fb .bad{color:var(--bad);background:var(--badbg)}
+  .fb .ans{display:block;margin-top:8px;color:var(--ink);font-size:14.5px}
+  .fb .ans em{font-style:normal;color:var(--faint)}
+  .exp{
+    margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);
+    border-left:3px solid var(--brand);
+    font-size:14px;line-height:1.78;color:var(--dim);white-space:pre-line;
+  }
+  .exp b{color:var(--brand);font-weight:700}
+
+  .acts{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+  .acts button{flex:1;min-width:88px;padding:11px 12px;font-size:14.5px;border-radius:12px}
+  #next,#confirm{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;
+    font-weight:600;box-shadow:0 10px 22px -12px rgba(84,72,240,.85)}
+  #next:disabled,#prev:disabled{opacity:.45;box-shadow:none}
+  .empty{text-align:center;color:var(--dim);padding:52px 12px;font-size:15px;line-height:1.9}
+  footer{margin-top:18px;font-size:12px;color:var(--faint);text-align:center;line-height:1.9;padding:0 6px}
+  footer em{font-style:normal;color:var(--memo);font-weight:600}
+
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(8px);
+    background:rgba(17,24,39,.94);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:40;
+    box-shadow:0 16px 34px -16px rgba(0,0,0,.7); backdrop-filter:blur(6px);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 考试 ---------- */
+  .examhead{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--dim);margin-bottom:10px;flex-wrap:wrap}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px;
+    background:var(--soft);border-radius:999px;padding:3px 11px}
+  .clock.low{color:#fff;background:var(--bad)}
+  .sheet{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .sheet button{width:36px;height:32px;padding:0;font-size:13px;border-radius:9px;background:var(--card);box-shadow:none}
+  .sheet button.done{background:var(--brandsoft);border-color:var(--brand);color:var(--brand);font-weight:700}
+  .sheet button.cur{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;font-weight:700}
+  .score{font-size:42px;font-weight:800;letter-spacing:1px;text-align:center;margin:10px 0 4px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .score small{font-size:14px;font-weight:500;color:var(--dim);margin-left:8px;-webkit-text-fill-color:var(--dim)}
+  .wlist{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .witem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;background:var(--soft)}
+  .witem .s{font-weight:600;margin-bottom:6px;line-height:1.6}
+  .witem .a{color:var(--ok)}
+  .witem .y{color:var(--bad);margin-top:2px}
+  .witem .exp{background:var(--card);margin-top:8px}
+
+  /* ---------- 统计面板 ---------- */
+  .panel{position:fixed;inset:0;background:rgba(12,18,30,.5);display:none;z-index:30;overflow:auto;padding:28px 12px;
+    backdrop-filter:blur(4px)}
+  .panel.show{display:block}
+  .panel .inner{max-width:640px;margin:0 auto;background:var(--card);border-radius:22px;padding:22px 18px;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.6); animation:rise .26s ease both}
+  .panel h2{font-size:17px;margin:0 0 14px;letter-spacing:.4px}
+  .panel table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px}
+  .panel th,.panel td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}
+  .panel th{color:var(--faint);font-weight:400;font-size:12px;letter-spacing:.3px}
+  .panel td.n{font-variant-numeric:tabular-nums}
+  .panel tr:last-child td{border-bottom:0}
+  .mini{font-size:12.5px;padding:5px 10px;border-radius:9px;box-shadow:none}
+  .hint{font-size:13px;color:var(--dim);line-height:1.8}
+
+  @media (max-width:520px){
+    .wrap{padding:12px 10px 40px}
+    .hero{padding:16px 16px 14px;border-radius:20px}
+    h1{font-size:19px}
+    .stem{font-size:16.5px}
+    .opt{font-size:15px;padding:12px}
+    .card{padding:16px 14px 14px;border-radius:18px}
+    #f-chapter,#f-type{flex:1 1 calc(50% - 4px);min-width:0}
+    #f-search{flex:1 1 100%;order:3;min-width:0}
+    select.theme{margin-left:0}
+    .acts button{min-width:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>飞行法规题库<span>2026 · 刷题版</span></h1>
+        <p class="hero-sub">《飞行法规》课程 · 13 章 108 题 · 单选 + 多选，附法条解析</p>
+      </div>
+    </div>
+    <div class="kpills">
+      <span class="kpill">进度 <b id="s-done">0</b><i>/</i><b id="s-total">0</b></span>
+      <span class="kpill">正确率 <b id="s-acc">—</b></span>
+      <span class="kpill">错题 <b id="s-wrong">0</b></span>
+      <span class="kpill">收藏 <b id="s-star">0</b></span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+
+  <div class="toolbar">
+    <select id="f-chapter" aria-label="章节"></select>
+    <select id="f-type" aria-label="题型"></select>
+    <input id="f-search" type="search" placeholder="搜索题干 / 选项…">
+    <select id="f-theme" aria-label="主题" class="theme">
+      <option value="auto">跟随系统</option>
+      <option value="light">白天</option>
+      <option value="dark">夜间</option>
+    </select>
+    <button id="reset" class="ghost" title="清空本机记录">重置</button>
+  </div>
+
+  <div class="chips" id="chips">
+    <button data-mode="seq">顺序</button>
+    <button data-mode="random">随机</button>
+    <button data-mode="wrong">错题本</button>
+    <button data-mode="star">收藏</button>
+    <button data-mode="skim">速览</button>
+    <button id="btn-exam">考试</button>
+    <button id="btn-stats">统计</button>
+    <label class="chk"><input type="checkbox" id="f-auto" checked> 答完自动下一题</label>
+  </div>
+
+  <div class="card" id="card">
+    <div class="meta">
+      <span class="tag" id="q-no"></span>
+      <span class="tag" id="q-chap"></span>
+      <span class="tag t" id="q-type"></span>
+      <span class="tag memo" id="q-memo" hidden>整句记忆</span>
+      <button class="star" id="q-star" title="收藏此题">☆</button>
+      <button class="wb" id="q-wb" title="点击加入错题本">＋ 错题本</button>
+    </div>
+    <div class="memotip" id="memo-tip" hidden></div>
+    <div class="stem" id="stem"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="exp" id="exp" hidden></div>
+    <div class="acts">
+      <button id="prev">← 上一题</button>
+      <button id="confirm" hidden>确认答案</button>
+      <button id="peek">看答案</button>
+      <button id="next">下一题 →</button>
+    </div>
+  </div>
+
+  <div class="card" id="exam-card" hidden>
+    <div class="examhead">
+      <span id="ex-title">模拟考试</span>
+      <span class="clock" id="ex-clock">20:00</span>
+      <span>已答 <b id="ex-done">0</b>/<b id="ex-total">0</b></span>
+      <span class="grow"></span>
+      <button id="ex-submit" class="mini">交卷</button>
+    </div>
+    <div class="bar"><i id="ex-bar"></i></div>
+    <div class="meta"><span class="tag" id="ex-no"></span><span class="tag" id="ex-type"></span></div>
+    <div class="stem" id="ex-stem"></div>
+    <div class="opts" id="ex-opts"></div>
+    <div class="acts">
+      <button id="ex-prev">← 上一题</button>
+      <button id="ex-next">下一题 →</button>
+    </div>
+    <div class="sheet" id="ex-sheet"></div>
+  </div>
+
+  <div class="empty" id="empty" hidden></div>
+
+  <footer>
+    点选项即时判定 · 多选题选好后点「确认答案」 · 键盘 1–5 ／ A–E 选选项，← → 翻题<br>
+    题目取自《飞行法规》课件 13 章复习题，共收入 108 题（单选 106、多选 2）<br>
+    错题本：答错自动收入；点题卡右上角「＋ 错题本」可随时加入或移出<br>
+    第五章第 6 题四项均属《民用航空法》第 58 条禁止行为，题目设问有误，未收入
+  </footer>
+</div>
+
+<div class="panel" id="panel">
+  <div class="inner">
+    <h2>学习统计</h2>
+    <div id="panel-body"></div>
+    <div class="acts"><button id="panel-close">关闭</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"meta":{"title":"飞行法规题库（2026）","chapters":[{"id":"ch1","name":"第1章 航空法学基本理论"},{"id":"ch2","name":"第2章 空气空间法律制度"},{"id":"ch3","name":"第3章 航空器法律制度"},{"id":"ch4","name":"第4章 航空人员法律制度"},{"id":"ch5","name":"第5章 机场法律制度"},{"id":"ch6","name":"第6章 空中交通服务法律制度"},{"id":"ch7","name":"第7章 公共航空运输法律制度"},{"id":"ch8","name":"第8章 国际航空运输私法公约简介"},{"id":"ch10","name":"第10章 国内航空运输中承运人责任制度"},{"id":"ch11","name":"第11章 对第三人损害赔偿责任制度"},{"id":"ch12","name":"第12章 航空保险法律制度"},{"id":"ch13","name":"第13章 航空刑事法律制度"}],"types":[{"id":"single","name":"单选题"},{"id":"multi","name":"多选题"}],"noMemo":true,"exam":{"minutes":20,"parts":[{"type":"single","n":18},{"type":"multi","n":2}]}},"questions":[{"id":"ch1-s1","chapter":"ch1","type":"single","stem":"民用航空法（航空法）产生于（   ）","options":["19世纪末","20世纪初","20世纪中叶","20世纪末"],"answer":1,"exp":"1903年莱特兄弟首次实现动力飞行，航空活动随之兴起；1919年《巴黎公约》签订，标志着航空法的正式产生。因此航空法产生于20世纪初，而非19世纪末或20世纪中叶以后。\n【知识点拓展】航空法是调整航空活动中各种社会关系的法律规范的总称，兼具国内法与国际法、公法与私法双重属性，这一双重属性也是本课程反复强调的学科特征。"},{"id":"ch1-s2","chapter":"ch1","type":"single","stem":"下列公约的签订标志着航空法产生的是（   ）","options":["1899年海牙第一公约","1907年海牙第十四公约","1919年《巴黎公约》","1929年《华沙公约》"],"answer":2,"exp":"1919年《关于管理空中航行的公约》（《巴黎公约》）是第一部系统规定空中航行规则的多边公约，首次以条约形式确立领空主权原则，并建立航空器国籍登记、适航证书、驾驶员执照等制度，被视为航空法产生的标志。\n【知识点拓展】1899年、1907年两次海牙和平会议主要涉及战争法规与和平解决争端，虽涉及气球轰炸等问题，但并非航空法产生的标志；1929年《华沙公约》是航空私法的起点，晚于巴黎公约。"},{"id":"ch1-s3","chapter":"ch1","type":"single","stem":"下列关于航空法性质的说法，正确的是（   ）","options":["航空法仅是国内法","航空法仅是国际法","航空法既是国内法又是国际法","航空法是国内法而非国际法"],"answer":2,"exp":"航空法既表现为一国国内法（如《中华人民共和国民用航空法》），又表现为国际公约（如《芝加哥公约》《华沙公约》），二者相互渗透、相互补充，因此航空法既是国内法又是国际法。\n【知识点拓展】这一双重属性源于航空活动的跨国性：一国领空主权须由国内法落实，而国际航行又须由国际公约协调。"},{"id":"ch1-s4","chapter":"ch1","type":"single","stem":"下列关于航空法性质的说法，正确的是（   ）","options":["航空法仅是公法","航空法仅是私法","航空法囊括公法与私法","航空法是公法而非私法"],"answer":2,"exp":"航空法既调整国家之间及国家与航空活动主体之间的公法关系（领空主权、航权、适航管理、空中交通管制），又调整平等主体之间的私法关系（航空运输合同、损害赔偿、航空器权利），故囊括公法与私法。\n【知识点拓展】公法规范如《民用航空法》中的行政管理、法律责任条款；私法规范如承运人责任、航空器抵押权、优先权条款。"},{"id":"ch1-s5","chapter":"ch1","type":"single","stem":"下列国际航空公约属于国际航空运输领域宪章性文件的是（   ）","options":["1919年《巴黎公约》","1929年《华沙公约》","1944年《芝加哥公约》","1963年《东京公约》"],"answer":2,"exp":"1944年《国际民用航空公约》（《芝加哥公约》）确立国际民用航空的基本法律框架，设立国际民用航空组织，被誉为国际航空运输领域的“宪章性文件”。\n【知识点拓展】芝加哥公约现有19个附件，构成国际民航技术标准与建议措施体系；中国是该公约的创始成员国之一。"},{"id":"ch1-s6","chapter":"ch1","type":"single","stem":"下列国际航空公约属于国际航空运输领域宪章性文件的是（   ）","options":["1919年《巴黎公约》","1929年《华沙公约》","1944年《芝加哥公约》","1963年《东京公约》"],"answer":2,"exp":"与第5题同源：芝加哥公约是国际航空公法的基石性文件，故称宪章性文件。1919年巴黎公约是航空法产生的标志，1929年华沙公约是航空私法责任体系的起点，1963年东京公约处理航空器内犯罪与管辖问题。\n【知识点拓展】记忆要点：巴黎公约——产生标志；芝加哥公约——宪章性文件；华沙公约——私法责任；东京公约——刑事管辖。"},{"id":"ch1-s7","chapter":"ch1","type":"single","stem":"下列国际航空公约中，调整国家之间“航空公法关系”的是（   ）","options":["1929年《华沙公约》","1944年《芝加哥公约》","1952年《罗马公约》","1999年《蒙特利尔公约》"],"answer":1,"exp":"芝加哥公约规定领空主权、航空器国籍、国际航行权利、国际民航组织等，调整的是国家之间的航空公法关系。\n【知识点拓展】华沙公约、蒙特利尔公约调整承运人与旅客、托运人之间的私法关系；罗马公约调整航空器对地（水）面第三人损害的赔偿责任，属私法范畴。"},{"id":"ch1-s8","chapter":"ch1","type":"single","stem":"下列国际航空公约中，调整是国家之间“航空私法关系”的（   ）","options":["1919年《巴黎公约》","1929年《华沙公约》","1944年《芝加哥公约》","1963年《东京公约》"],"answer":1,"exp":"1929年华沙公约统一国际航空运输的凭证与承运人责任规则，调整承运人与旅客、托运人之间的私法关系，是航空私法体系的起点。\n【知识点拓展】华沙体制后经海牙议定书、瓜达拉哈拉公约、危地马拉议定书、蒙特利尔议定书等多次修订，最终由1999年《蒙特利尔公约》实现现代化与一体化。"},{"id":"ch1-s9","chapter":"ch1","type":"single","stem":"民用航空主管部门给航空公司的民用航空器颁发适航证书的行为属于（   ）","options":["航空民事法律关系","航空行政法律关系","航空刑事法律关系","既是航空民事法律关系，又是航空行政法律关系"],"answer":1,"exp":"民航主管部门依法对航空器进行适航审定并颁发证书，是行使行政职权、实施行政许可的行为，形成管理者与被管理者之间的航空行政法律关系。\n【知识点拓展】航空行政法律关系的特点是主体地位不平等、以国家强制力为后盾；与之相对，航空民事法律关系的主体地位平等。"},{"id":"ch1-s10","chapter":"ch1","type":"single","stem":"下列属于民用航空法调整的航空器的是（   ）","options":["海关用的航空器","警察用的航空器","军事用的航空器","民用航空器"],"answer":3,"exp":"《民用航空法》第5条明确：本法所称民用航空器，是指除用于执行军事、海关、警察飞行任务外的航空器。故军事、海关、警察航空器均不属本法调整，只有民用航空器属于调整对象。\n【知识点拓展】军用、海关、警察航空器属“国家航空器”，依芝加哥公约第3条不适用于该公约，享有一定的管辖豁免。"},{"id":"ch1-s11","chapter":"ch1","type":"single","stem":"航空承运人和旅客之间的航空运输合同关系，属于（   ）","options":["航空民事法律关系","航空行政法律关系","航空刑事法律关系","既是航空民事法律关系，又是航空行政法律关系"],"answer":0,"exp":"承运人与旅客基于航空运输合同形成平等主体之间的财产关系和人身关系，属航空民事法律关系。\n【知识点拓展】航空民事法律关系包括运输合同、航空器买卖与租赁、保险、侵权损害赔偿等，适用平等、自愿、等价有偿原则。"},{"id":"ch1-s12","chapter":"ch1","type":"single","stem":"航空公司和空乘人员之间签订的劳动合同，属于（   ）","options":["航空民事法律关系","航空行政法律关系","航空刑事法律关系","既是航空民事法律关系，又是航空行政法律关系"],"answer":0,"exp":"劳动合同是航空公司与空乘人员作为平等主体协商订立的协议，体现民事（劳动）法律关系，不属于行政管理关系，更非刑事关系。\n【知识点拓展】课件将航空法律关系分为民事、行政、刑事三类；劳动用工关系归入民事类，因其以平等自愿为基础。"},{"id":"ch1-s13","chapter":"ch1","type":"single","stem":"在航空运输中，始终处于第一位的是（   ）","options":["效率","安全","经济","社会责任"],"answer":1,"exp":"航空运输以安全为前提和底线，安全始终处于第一位；效率、经济效益、社会责任均须在保证安全的前提下实现。\n【知识点拓展】《民用航空法》第1条即把“保障民用航空活动安全和有秩序地进行”列为立法目的，安全是航空法的核心价值。"},{"id":"ch1-s14","chapter":"ch1","type":"single","stem":"下列航空法特征中，是首要特征的是（   ）","options":["国际性","囊括公法和私法","平时法","独立性"],"answer":0,"exp":"课件将航空法的特征概括为国际性、囊括公法与私法、平时法、独立性，并把国际性列为首要特征：航空活动天然跨越国界，须由国际公约统一协调。\n【知识点拓展】航空法的国际性体现在大量国际公约构成其主体渊源，以及国际民航组织的规则制定与技术标准体系。"},{"id":"ch1-s15","chapter":"ch1","type":"single","stem":"《中华人民共和国民用航空法》的制定主体是（   ）","options":["全国人民代表大会","全国人民代表大会常务委员会","国务院","国务院和中央军事委员会"],"answer":1,"exp":"《民用航空法》由第八届全国人民代表大会常务委员会第十六次会议于1995年10月30日通过，制定主体是全国人大常委会。\n【知识点拓展】全国人大制定基本法律，全国人大常委会制定和修改除基本法律以外的其他法律；《民用航空法》属后者。"},{"id":"ch1-s16","chapter":"ch1","type":"single","stem":"《中华人民共和国民用航空法》的通过时间是（   ）","options":["1992年","1995年","1996年","1999年"],"answer":1,"exp":"《民用航空法》于1995年10月30日通过，故通过时间为1995年。\n【知识点拓展】该法历经2009年、2015年、2016年、2017年、2018年、2021年多次修正。"},{"id":"ch1-s17","chapter":"ch1","type":"single","stem":"《中华人民共和国民用航空法》的生效时间是（   ）","options":["1992年","1995年","1996年","1999年"],"answer":2,"exp":"《民用航空法》自1996年3月1日起施行，故生效时间为1996年。\n【知识点拓展】法律通常“通过之日”与“施行之日”分离，便于配套法规、规章的制定与衔接。"},{"id":"ch1-s18","chapter":"ch1","type":"single","stem":"《中华人民共和国飞行基本规则》的制定主体是（   ）","options":["全国人民代表大会","全国人民代表大会常务委员会","国务院","国务院和中央军事委员会"],"answer":3,"exp":"《飞行基本规则》由国务院、中央军事委员会制定并发布（2001年发布，2007年修订），因其同时规范民用航空与军事飞行活动，故由国务院和中央军委联合制定。\n【知识点拓展】该规则被称为我国的“国家空中航行法”，统一规定飞行管制、机场区域飞行、目视与仪表飞行规则等。"},{"id":"ch1-s19","chapter":"ch1","type":"single","stem":"1992年我国人大常委会颁布了《关于惩治劫持航空器罪犯罪分子的决定》，这是（   ）","options":["航空法律","航空行政法规","航空地方性法规","航空部门规章"],"answer":0,"exp":"该决定由全国人大常委会通过，属单行刑法，在法律效力层级上属于“法律”，故为航空法律。\n【知识点拓展】我国航空法渊源层级：航空法律（全国人大及其常委会）→航空行政法规（国务院）→航空部门规章（民航局等）→地方性法规与规章。"},{"id":"ch1-s20","chapter":"ch1","type":"single","stem":"国务院直属机构的名义发布的规范航空活动的规定、规则是（   ）","options":["航空法律","航空行政法规","航空地方性法规","航空部门规章"],"answer":3,"exp":"国务院直属机构（如中国民用航空局）依职权发布的规范性文件属部门规章，如各类CCAR规章。\n【知识点拓展】部门规章不得与法律、行政法规相抵触，是航空管理中数量最多、最具操作性的规范层级。"},{"id":"ch1-s21","chapter":"ch1","type":"single","stem":"被誉为是人类历史上的“第一部航空法”，从而真正开创了人类制定航空法历程的是（   ）","options":["1784年巴黎当局颁发的至安法令","1919年《巴黎公约》","1929年《华沙公约》","1944年《芝加哥公约》"],"answer":0,"exp":"1784年巴黎当局因气球飞行引发公共安全担忧，颁发“至安法令”（治安法令），禁止未经许可升空，被视为人类历史上第一部航空法。\n【知识点拓展】1919年《巴黎公约》则是第一部多边国际航空公约，标志航空法的正式产生，二者不可混淆。"},{"id":"ch1-s22","chapter":"ch1","type":"single","stem":"在中国特色社会主义法律体系中，《民用航空法》属于（   ）","options":["宪法","民商法","行政法","经济法"],"answer":2,"exp":"《民用航空法》以规范航空行政管理、维护航空安全与秩序为主要内容，在法律体系分类中归入行政法部门。\n【知识点拓展】但该法同时含有大量民商法规范（运输合同、航空器权利、赔偿责任），体现航空法“囊括公法与私法”的特点。"},{"id":"ch1-s23","chapter":"ch1","type":"single","stem":"1944年《芝加哥公约》现有附件是（   ）","options":["16个","17个","18个","19个"],"answer":3,"exp":"芝加哥公约现有19个附件，涵盖人员执照、航空器运行、气象、航图、通信、搜寻援救、事故调查、安保、危险品运输等。\n【知识点拓展】附件是国际民航组织制定的标准与建议措施（SARPs），对缔约国具有约束力或参考效力。"},{"id":"ch1-s24","chapter":"ch1","type":"single","stem":"下列关于航空法与国际法关系的说法，正确的是（   ）","options":["二者都既是国内法又是国际法","航空法属于国际法的一个分支","航空法既是国内法又是国际法，国际法没有这一双重属性","航空法是国内法，国际法是调整国际法主体之间的法律"],"answer":2,"exp":"航空法兼具国内法与国际法双重属性；国际法仅调整国际法主体（国家、国际组织）之间的关系，不具有国内法属性。\n【知识点拓展】航空法与国际法交叉，但航空法还包括大量国内行政法规，故不能简单归为国际法分支。"},{"id":"ch1-s25","chapter":"ch1","type":"single","stem":"下列关于航空法与民商法关系的说法，正确的是（   ）","options":["二者都既是国内法又是国际法","航空法属于民商法的一个分支","航空法囊括公法与私法，民商法属于私法","航空法属于私法，民商法囊括公法与私法"],"answer":2,"exp":"航空法既含公法规范又含私法规范，而民商法原则上属私法，故C正确。\n【知识点拓展】航空法中的运输合同、航空器权利等规范与民商法相通，但领空主权、适航管理、空管等规范属公法，不能为民商法所涵盖。"},{"id":"ch2-s1","chapter":"ch2","type":"single","stem":"第一次明确宣示“每一个国家对其领土上空的空气空间享有完全的和排他的主权”的国际航空公约是（   ）","options":["1899年海牙第一公约","1907年海牙第十四公约","1919年《巴黎公约》","1929年《华沙公约》"],"answer":2,"exp":"1919年《巴黎公约》第1条首次以条约形式明确宣示：各国对其领土上空的空气空间享有完全的和排他的主权。这是领空主权原则的国际法确认。\n【知识点拓展】该原则后由1944年《芝加哥公约》第1条重申：“缔约各国承认每一国家对其领土之上的空气空间具有完全的和排他的主权。”"},{"id":"ch2-s2","chapter":"ch2","type":"single","stem":"下列有关领空垂直高度的理论学说，被国际社会普遍接受的是（   ）","options":["引力平衡说","人造地球卫星轨道最低点说","功能论","空气存在说"],"answer":1,"exp":"课件指出，在法律上空气空间与外层空间的边界一般认为是人造卫星运行轨道最低点与地球表面之间的空间，故采人造地球卫星轨道最低点说。空气存在说、航空器升空限度说、有效控制高度说、引力平衡说、冯·卡门线说、功能论等均为学理主张，未被普遍接受。\n【知识点拓展】外层空间依1967年《外层空间条约》属全人类共有，不得主张主权；领空主权止于空气空间与外层空间的分界，故边界划定具有重大法律意义。"},{"id":"ch2-s3","chapter":"ch2","type":"single","stem":"在一个国家陆地领域或领海上空规定范围内，航空器飞行受到某些规定条件限制的空间，是（   ）","options":["禁区","限制区","危险区","防空识别区"],"answer":1,"exp":"限制区是在一国陆地或领海上空划定的、航空器飞行须满足特定条件的空域，通常以字母R表示。\n【知识点拓展】禁区（P）禁止飞行；危险区（D）提示存在危险、飞行须特别注意；防空识别区在领空之外，要求航空器报告识别。"},{"id":"ch2-s4","chapter":"ch2","type":"single","stem":"用来表示危险区的字母是（   ）","options":["P","R","D","W"],"answer":3,"exp":"按国际民航组织划设规则，危险区以字母D表示（Danger），故本题选项D“D”正确。\n【知识点拓展】P（Prohibited）为禁区，R（Restricted）为限制区，D（Danger）为危险区；三者在航图上以不同符号标注。"},{"id":"ch2-s5","chapter":"ch2","type":"single","stem":"用来表示限制区的字母是（   ）","options":["P","R","D","W"],"answer":1,"exp":"限制区以字母R表示（Restricted），故选项B正确。\n【知识点拓展】记忆口诀：P禁、R限、D险。"},{"id":"ch2-s6","chapter":"ch2","type":"single","stem":"在一个国家的陆地或领海上空禁止航空器飞行的一个划定范围的空域是（   ）","options":["禁区","限制区","危险区","防空识别区"],"answer":0,"exp":"禁区是在一国陆地或领海上空划定的禁止航空器飞行的空域，以字母P表示，未经特别许可不得飞入。\n【知识点拓展】禁区多设于军事要地、核设施、重要国家机关上空；飞入禁区可能被拦截、迫降，甚至承担法律责任。"},{"id":"ch2-s7","chapter":"ch2","type":"single","stem":"用来表示禁区的字母是（   ）","options":["P","R","D","W"],"answer":0,"exp":"禁区以字母P表示（Prohibited），故选项A正确。\n【知识点拓展】与限制区R、危险区D相区别，P区原则上绝对禁止飞行。"},{"id":"ch2-s8","chapter":"ch2","type":"single","stem":"国家对领空享有自保权主要体现在国家可以设置（   ）","options":["禁区","限制区","危险区","防空识别区"],"answer":3,"exp":"防空识别区是一国为国防安全在领空外侧划设的空域，要求进入的航空器报告并接受识别，属国家自保权（自卫权）的体现。\n【知识点拓展】防空识别区不等于领空，其法律地位存在争议；我国2013年划设东海防空识别区。"},{"id":"ch2-s9","chapter":"ch2","type":"single","stem":"世界上率先设置防空识别区的国家是（   ）","options":["美国","前苏联","德国","英国"],"answer":0,"exp":"美国于1950年率先在北美防空体系中划设防空识别区，要求进入该区域的航空器报告并接受识别。\n【知识点拓展】此后加拿大、日本、韩国等国陆续划设；防空识别区的划设属国内法行为，但其范围常引发国际争议。"},{"id":"ch2-s10","chapter":"ch2","type":"single","stem":"一国领空的所有权主体是（   ）","options":["国家","航空公司","民用机场","公众"],"answer":0,"exp":"领空是国家领土的组成部分，其所有权和主权主体是国家，国家对领空享有完全、排他的主权。\n【知识点拓展】领空主权包括所有权、管辖权、自保权；外国航空器须经许可方可飞入或飞越。"},{"id":"ch2-s11","chapter":"ch2","type":"single","stem":"两架航空器对头相遇或几乎迎面接近而有相撞危险时，必须（   ）","options":["各自向右改变航向","各自向左改变航向","右边的航空器避让","左边的航空器避让"],"answer":0,"exp":"对头相遇或几乎迎面接近有相撞危险时，双方应各自向右改变航向避让，这是国际通行的空中避让规则。\n【知识点拓展】《飞行基本规则》第71条进一步要求保持500米以上间隔；交叉相遇时，从座舱左侧看到对方应下降，右侧看到应上升。"},{"id":"ch2-s12","chapter":"ch2","type":"single","stem":"根据我国《飞行基本规则》的规定，两架航空器对头相遇或几乎迎面接近而有相撞危险时，必须各自向右改变航向，且须间隔（   ）","options":["250米以上","500米以上","750米以上","1000米以上"],"answer":1,"exp":"《飞行基本规则》第71条规定：在同一高度上对头相遇，应当各自向右避让，并保持500米以上的间隔。\n【知识点拓展】同条还规定超越前航空器应从前航空器右侧超越并保持500米以上间隔；单机应主动避让编队或拖曳飞机。"},{"id":"ch2-s13","chapter":"ch2","type":"single","stem":"航空器飞经两个或两个以上国家领空活动的是（   ）","options":["国际空中航行","国内空中航行","国内航班","既可能是国内空中航行，也可能是国际空中航行"],"answer":0,"exp":"航空器飞经两个或两个以上国家领空的活动，跨越国界，属国际空中航行；仅在一国领空内飞行则为国内空中航行。\n【知识点拓展】国际空中航行须依芝加哥公约及双边航空运输协定取得飞越权、降落权等航权。"},{"id":"ch2-s14","chapter":"ch2","type":"single","stem":"国际航空运输发展的黄金时期是在（   ）","options":["1945到1962年","1945年到1977年","1978年到2010年","1978年至今"],"answer":0,"exp":"课件将国际航空运输管理体制的发展分为三个阶段：1945—1962年为“黄金时代”，1963—1977年为斗争激烈、矛盾激化时期，1978年至今为放松管制、多边化与全球化时期。\n【知识点拓展】黄金时代的特征是双边航空运输协定以百慕大协定为模板、不定期航班被纳入协定体系；1978年美国放松管制后格局改变。"},{"id":"ch2-s15","chapter":"ch2","type":"single","stem":"美国在1978年制定了放松对航空公司管制的法律，该法是（   ）","options":["《联邦航空法》","《航空公司放松管理法》","《民航委员会撤销法》","《国际航空运输竞争法》"],"answer":1,"exp":"1978年美国颁布《航空公司放松管理法》（Airline Deregulation Act），逐步取消航线准入和运价管制，引发全球航空运输自由化浪潮。\n【知识点拓展】放松管制后出现枢纽辐射式航线网络、常旅客计划、低成本航空等新业态，也带来市场集中与服务质量分化等问题。"},{"id":"ch3-s1","chapter":"ch3","type":"single","stem":"下列不属于航空器的是（    ）","options":["风筝","飞机","飞艇","人造卫星"],"answer":3,"exp":"航空器须在大气层内依靠空气动力或浮力飞行。风筝、飞机、飞艇均在大气层内飞行，属航空器；人造卫星在太空轨道运行，属航天器。\n【知识点拓展】航空器分为轻于空气（气球、飞艇）和重于空气（飞机、直升机、滑翔机）两类；航天器由外层空间法调整。"},{"id":"ch3-s2","chapter":"ch3","type":"single","stem":"目前，国际航空公约和各国航空法中对航空器的分类采用的理论基础部包括（    ）","options":["国家利益说","特定用途说","国家航空器否定说","航空活动说"],"answer":3,"exp":"课件列举的航空器分类理论包括国家利益说、特定用途说、国家航空器否定说以及民用航空与非民用航空说；“航空活动说”不在其中，故本题选D。\n【知识点拓展】芝加哥公约采用“民用航空器/国家航空器”二分法：用于军事、海关、警察任务的为国家航空器，其余为民用航空器。"},{"id":"ch3-s3","chapter":"ch3","type":"single","stem":"中国民用航空器的国际标志是字母（   ）","options":["A","B","C","D"],"answer":1,"exp":"中国民用航空器的国籍标志为字母“B”，登记标志由数字或字母组成，二者共同构成国籍登记标志。\n【知识点拓展】《民用航空器国籍登记规定》明确我国国籍标志为B；美国为N，英国为G，法国为F，日本为JA。"},{"id":"ch3-s4","chapter":"ch3","type":"single","stem":"下列有关民用航空器权利特征中，具有秘密性的是民用航空器（    ）","options":["所有权","抵押权","优先权","占有权"],"answer":2,"exp":"民用航空器优先权依法律规定直接产生，不以登记为公示要件，第三人难以从外观查知，故具有秘密性；所有权、抵押权均以登记为公示方式。\n【知识点拓展】优先权的秘密性可能损害交易安全，故法律对其范围、顺位和行使期限作出严格限制。"},{"id":"ch3-s5","chapter":"ch3","type":"single","stem":"航空器及其机上人员的安全有令人担忧的情况，这是紧急阶段中的（    ）","options":["情况不明阶段","告警阶段","遇险阶段","搜寻与援救阶段"],"answer":1,"exp":"国际民航组织将搜寻援救紧急阶段分为情况不明、告警、遇险三个阶段：告警阶段指航空器及其机上人员的安全令人担忧；遇险阶段指已面临严重、紧迫危险。\n【知识点拓展】三阶段对应不同的搜寻援救响应强度，由空中交通服务单位依次宣布并通知搜寻援救协调中心。"},{"id":"ch3-s6","chapter":"ch3","type":"single","stem":"航空器事故调查的目的是（    ）","options":["找寻证据，为索赔做准备","确定相关责任的责任","为避免类似事故的再次发生","对消费者及其家属进行抚恤"],"answer":2,"exp":"航空器事故调查以查明事故原因、提出安全建议、防止类似事故再次发生为目的，而非确定责任或为索赔、抚恤服务。\n【知识点拓展】芝加哥公约附件13确立事故调查的独立、客观原则；我国《民用航空器事件调查规定》同样强调“预防为主”。"},{"id":"ch3-s7","chapter":"ch3","type":"single","stem":"债权人依照法律规定，对搜寻援救产生的费用进行索赔，这是民用航空器的（    ）","options":["所有权","抵押权","留置权","优先权"],"answer":3,"exp":"为搜寻援救、保管维护民用航空器而产生的费用，债权人依法对该航空器享有优先受偿的权利，属民用航空器优先权。\n【知识点拓展】优先权担保的债权范围通常包括援救报酬、保管维护费用及为债权人共同利益支出的费用。"},{"id":"ch3-s8","chapter":"ch3","type":"single","stem":"有关民用航空器抵押权的说法，正确的是（    ）","options":["具有秘密性","必须进行登记","转移了对民用航空器的占有","未经登记的，不得对抗第三人"],"answer":3,"exp":"民用航空器抵押权采登记对抗主义：抵押权自抵押合同生效时设立，未经登记不得对抗善意第三人；抵押权不转移占有，且以登记公示，不具秘密性。\n【知识点拓展】登记对抗主义兼顾交易便捷与安全；与不动产抵押的登记生效主义不同。"},{"id":"ch3-s9","chapter":"ch3","type":"single","stem":"下列民用航空器属于外国民用航空器的是（    ）","options":["东方航空公司租赁具有美国国籍的民用航空器","美国人经营的具有美国国籍民用航空器","东方航空公司所有的民用航空器","美国人经营的具有中国国籍的民用航空器"],"answer":1,"exp":"外国民用航空器是指外国人经营的外国籍民用航空器。A项航空器虽为美国国籍，但由中国东方航空经营，不属“外国人经营”；C、D项为中国国籍。\n【知识点拓展】判断标准是“经营人国籍＋航空器国籍”双重标准，二者均为外国时才属外国民用航空器。"},{"id":"ch3-s10","chapter":"ch3","type":"single","stem":"下列有关民用航空器国籍的说法，正确的是（    ）","options":["民用航空器国籍必须与其所有权人国籍重合","民用航空器国籍必须与其经营人国籍重合","民用航空器只能具有一个国籍","中国民用航空器国籍标志是大写字母C"],"answer":2,"exp":"民用航空器只能具有一个国籍，不得具有双重国籍；国籍与所有人、经营人国籍不必重合（如租赁、融资租赁）；中国国籍标志为B而非C。\n【知识点拓展】芝加哥公约第17条规定航空器具有其登记国国籍，第18条禁止双重国籍；国籍是登记国行使管辖权和保护权的依据。"},{"id":"ch3-s11","chapter":"ch3","type":"single","stem":"下列有关民用航空器法律地位的说法，正确的是（    ）","options":["民用航空器享有管辖豁免权","现有民航法中对民用和国家航空器的分类依据是国家利益说","民用航空活动是现有国际国内民航法的调整对象","民用航空器虽是物，但具有拟人性"],"answer":3,"exp":"民用航空器在物理上是物，但法律赋予其国籍、登记、优先权、拟人化管辖等规则，故具有拟人性；民用航空器原则上不享有管辖豁免（国家航空器才享有），我国民航法采“民用/国家”二分而非国家利益说。\n【知识点拓展】“拟人性”体现为航空器可作为责任主体被扣押、拍卖，并以其价值优先清偿特定债权。"},{"id":"ch3-s12","chapter":"ch3","type":"single","stem":"下列有关国家航空器法律地位的说法，正确的是（    ）","options":["海关使用的航空器具有管辖豁免权","警察使用的航空器具有管辖豁免权","政府首脑乘坐的专机享有管辖豁免权","所有军用航空器均享有管辖豁免权"],"answer":2,"exp":"外国元首、政府首脑、特别使命专机以及政府间国际组织执行任务的航空器享有管辖豁免；军用航空器原则上享有豁免；但警察和海关航空器不享有豁免权。故只有C正确。\n【知识点拓展】芝加哥公约第3条将用于军事、海关、警察任务的航空器列为国家航空器，但实践中警察、海关航空器的豁免受限，因其执行的是内政管理职能。"},{"id":"ch4-s1","chapter":"ch4","type":"single","stem":"下列航空人员属于空勤人员的有（    ）","options":["空中交通管制员","飞行签派员","飞行机械人员","航行电信员"],"answer":2,"exp":"《民用航空法》第39条将航空人员分为空勤人员和地面人员：空勤人员包括驾驶员、飞行机械人员、乘务员；地面人员包括维修人员、空中交通管制员、飞行签派员、航空电台通信员。故飞行机械人员属空勤人员。\n【知识点拓展】空勤人员在执行飞行任务时须随身携带执照和体格检查合格证书；修订稿第35条拟将航空安全员纳入空勤人员。"},{"id":"ch4-s2","chapter":"ch4","type":"single","stem":"下列航空人员应当具有中国国籍的有（     ）","options":["空乘人员","飞行签派员","机长","航行电信员"],"answer":2,"exp":"课件“航空人员的资格与条件”将国籍要求列于航线运输驾驶员等关键岗位之下，机长作为航空器的最高负责人，须由具有中国国籍的驾驶员担任；外籍驾驶员须经国务院民用航空主管部门认可方可执业。\n【知识点拓展】空乘、签派、通信等岗位法律未作强制国籍要求；实践中外籍乘务员、外籍签派员均可依法从业。"},{"id":"ch4-s3","chapter":"ch4","type":"single","stem":"下列人员不需要取得执照，但可从事航空活动的有（     ）","options":["空乘人员","飞行签派员","机长","航行气象员"],"answer":0,"exp":"《民用航空法》第40条规定，除乘务员以外的航空人员应当接受专门训练、经考核合格取得执照；乘务员只需接受专门训练并取得训练合格证书，不需要执照。\n【知识点拓展】空乘人员虽无执照，但仍须持训练合格证书和体格检查合格证书，并在执行任务时接受查验。"},{"id":"ch4-s4","chapter":"ch4","type":"single","stem":"下列人员属于机组人员的有（     ）","options":["空乘人员","航空安全员","航行电信员","航行气象员"],"answer":0,"exp":"《民用航空法》第43条规定，民用航空器机组由机长和其他空勤人员组成；乘务员属空勤人员，故空乘人员属机组人员。航行电信员、航行气象员属地面人员，不属机组。\n【知识点拓展】需说明：按民航法修订稿第35条，航空安全员亦列入空勤人员，若依新规B项同样属于机组人员，本题按现行法设为单选，存在设计瑕疵。"},{"id":"ch4-s5","chapter":"ch4","type":"single","stem":"下列人员不属于机组人员的有（     ）","options":["空乘人员","航空安全员","机长","空中警察"],"answer":3,"exp":"空中警察是民航公安机关派驻航空器执行安全保卫任务的执法力量，不属于机组人员；机长、空乘人员均属机组，航空安全员依修订稿亦属空勤人员、机组人员。\n【知识点拓展】空警依据《民用航空法》第150条履行职责，与机长是配合关系，除特别紧急情况外应遵守机长为航空安全发出的合法指令。"},{"id":"ch4-s6","chapter":"ch4","type":"single","stem":"民用航空器发生事故，机长应当（    ）","options":["直接报告航空公司","直接报告国务院民用航空主管部门","直接报告给就近机场","直接报告给航空安全员"],"answer":1,"exp":"《民用航空法》规定，民用航空器发生事故，机长应当直接或者通过空中交通管制单位，如实将事故情况及时报告国务院民用航空主管部门。\n【知识点拓展】机长是航空器上的最高负责人，事故报告义务是其法定职责；瞒报、谎报将承担相应法律责任。"},{"id":"ch4-s7","chapter":"ch4","type":"single","stem":"《芝加哥公约》附件1将机长分为机长和（     ）","options":["飞机上的机长","旋翼机上的机长","直升机上的机长","监督下的机长"],"answer":3,"exp":"《芝加哥公约》附件1《人员执照的颁发》将机长分为机长（PIC）和监督下的机长（PIC under supervision）两类。\n【知识点拓展】“监督下的机长”指在教员或检查员监督下履行机长职责的驾驶员，其经历可计入机长经历。"},{"id":"ch4-s8","chapter":"ch4","type":"single","stem":"《一般运行和飞行规则》中将机长分为飞机上的机长和（     ）","options":["通用航空器上的机长","旋翼机上的机长","直升机上的机长","监督下的机长"],"answer":1,"exp":"《一般运行和飞行规则》（CCAR-91）按航空器类别将机长分为飞机上的机长和旋翼机上的机长。\n【知识点拓展】附件1按监督关系分类，CCAR-91按航空器类别分类，两者分类标准不同，注意区分。"},{"id":"ch4-s9","chapter":"ch4","type":"single","stem":"飞行中，机长因故不能履行职责的，代理机长行使机长职务的是（     ）","options":["空乘人员","航空安全员","副驾驶员","由仅次于机长职务的驾驶员"],"answer":3,"exp":"《民用航空法》第47条规定：飞行中，机长因故不能履行职务的，由仅次于机长职务的驾驶员代理机长；在下一个经停地起飞前，民用航空器所有人或者承租人应当指派新机长接任。\n【知识点拓展】代理机长须具备相应机型资格；若副驾驶资历不足，应由其他合格驾驶员接替，不能简单以“副驾驶员”一概而论。"},{"id":"ch4-s10","chapter":"ch4","type":"single","stem":"《芝加哥公约》附件1将机长分为监督下的机长和（     ）","options":["飞机上的机长","旋翼机上的机长","直升机上的机长","机长"],"answer":3,"exp":"附件1将机长分为机长与监督下的机长，与第7题互为镜像，故选“机长”。\n【知识点拓展】附件1还规定了驾驶员、飞行机械员、领航员、乘务员等执照类别及体检合格证要求。"},{"id":"ch5-m1","chapter":"ch5","type":"multi","stem":"下列机场属于我国民航法调整的有（     ）","options":["南京禄口机场","广州白云机场","军用机场","临时机场","军民合用的机场"],"answer":[0,1,4],"exp":"《民用航空法》第53条规定，民用机场包括运输机场和通用机场，不包括临时机场；运输机场包括军民合用机场的民用部分。军用机场不受民航法调整。南京禄口、广州白云均为运输机场；军民合用机场的民用部分亦属调整范围（E项应理解为军民合用机场中的民用部分）。\n【知识点拓展】军民合用机场由国务院、中央军事委员会另行制定管理办法；临时机场因不具备固定设施和长期使用性质，被排除在外。"},{"id":"ch5-m2","chapter":"ch5","type":"multi","stem":"我国民航法第五十八条规定：禁止在依法划定的民用机场范围内和按照国家规定划定的机场净空保护区域内从事某些活动。下列活动被禁止的有（  ）","options":["甲发现机场的草长得比较茂密，便将家中饲养的牛牵至机场来食草","乙单位在机场附近修建了一座平射式靶场","丙单位在机场附近种植影响飞行安全或者影响机场助航设施使用的植物","丁在机场的净空保护区域内来训练自己饲养的信鸽"],"answer":[0,1,2,3],"exp":"《民用航空法》第58条禁止在机场范围内和净空保护区内从事下列活动：放养牲畜；修建靶场、射击场；种植影响飞行安全或影响助航设施使用的植物；饲养、放飞影响飞行安全的鸟类（含信鸽）等。A、B、C、D四项分别对应上述禁止情形，全部被禁止。\n【知识点拓展】第58条还禁止修建超出机场净空标准的建筑物、构筑物，禁止设置影响飞行安全的灯光、烟雾、粉尘等；违反者由民航主管部门责令改正、处罚。"},{"id":"ch5-s1","chapter":"ch5","type":"single","stem":"《中华人民共和国民用机场管理条例》将民用机场分为运输机场和（   ）","options":["直升机场","通用机场","国际机场","国内机场"],"answer":1,"exp":"《民用机场管理条例》将民用机场分为运输机场和通用机场：运输机场指为从事旅客、货物运输等公共航空运输活动提供服务的机场；通用机场指为通用航空活动提供服务的机场。\n【知识点拓展】该分类与《民用航空法》第53条一致，是机场管理的基本分类。"},{"id":"ch5-s2","chapter":"ch5","type":"single","stem":"下列机场属于我国民用航空法调整的有（   ）","options":["临时机场","军用机场","南京禄口国际机场","军民合用机场中的军用部分"],"answer":2,"exp":"《民用航空法》第53条明确民用机场不包括临时机场；军用机场及军民合用机场中的军用部分不受民航法调整。南京禄口国际机场为运输机场，属民航法调整。\n【知识点拓展】注意区分“军民合用机场的民用部分”（受调整）与“军用部分”（不受调整）。"},{"id":"ch5-s3","chapter":"ch5","type":"single","stem":"根据我国民航法第57条的规定，新建、扩建民用机场，应当发布公告，公告发布的主体是（   ）","options":["国务院","国务院民用航空主管部门","省级以上人民政府","县级及以上地方人民政府"],"answer":3,"exp":"《民用航空法》第57条规定：新建、扩建民用机场，应当由机场所在地县级以上地方人民政府发布公告，并在当地主要报纸上刊登、在机场周边张贴。\n【知识点拓展】公告的目的在于使相关单位和个人知悉机场净空保护要求，及时调整建设活动，保障飞行安全。"},{"id":"ch5-s4","chapter":"ch5","type":"single","stem":"运输机场建设项目法人或机场管理机构在组织编制运输机场总体规划时，应当征求（   ）","options":["当地行政机关的口头意见","当地行政机关的口头意见","有关军事机关的口头意见","有关军事机关的书面意见"],"answer":3,"exp":"《民用机场管理条例》第8条规定，编制运输机场总体规划应当征求有关军事机关的意见；实践中为便于留存和审查，要求取得书面意见。\n【知识点拓展】军民合用机场及周边设有军事设施时，军事机关意见尤为关键，涉及空域使用、净空保护与国防安全。"},{"id":"ch5-s5","chapter":"ch5","type":"single","stem":"根据我国民用航空法规定，下列情形应当吊销民用机场使用许可证（   ）","options":["机场关闭时间超过6个月的","机场关闭时间超过1年的","机场关闭时间超过1年半的","机场关闭时间超过2年的"],"answer":0,"exp":"《民用机场使用许可规定》明确，机场关闭超过6个月的，由民航管理部门吊销其机场使用许可证。机场长期关闭意味着其已不具备持续运营条件，许可证失去存在基础。\n【知识点拓展】许可证被吊销后，机场不得继续开放使用；恢复使用须重新申请许可并经验收。"},{"id":"ch5-s7","chapter":"ch5","type":"single","stem":"按照是否对外国民用航空器开放，可将民用机场分为（   ）","options":["大型枢纽机场、干线和支线机场","运输机场和通用机场","国际机场和国内机场","获证机场和未获证机场"],"answer":2,"exp":"按是否对外国籍民用航空器开放，民用机场分为国际机场和国内机场：国际机场设有海关、边检、检验检疫等口岸设施，可起降国际航班。\n【知识点拓展】国际机场须经国务院批准设立并对外公布；国内机场仅保障国内航线。"},{"id":"ch5-s8","chapter":"ch5","type":"single","stem":"根据是否提供公共航空运输活动，可将民用机场分为（   ）","options":["大型枢纽机场、干线和支线机场","运输机场和通用机场","国际机场和国内机场","获证机场和未获证机场"],"answer":1,"exp":"按是否提供公共航空运输服务，民用机场分为运输机场和通用机场，与《民用机场管理条例》的分类一致。\n【知识点拓展】运输机场须取得机场使用许可证；通用机场实行分类管理，部分可实行备案管理。"},{"id":"ch5-s9","chapter":"ch5","type":"single","stem":"依据机场所服务的航线和规模，可分为民用机场分为（   ）","options":["大型枢纽机场、干线和支线机场","运输机场和通用机场","国际机场和国内机场","获证机场和未获证机场"],"answer":0,"exp":"按所服务航线的性质和规模，运输机场可划分为大型枢纽机场、干线机场和支线机场，用于航线网络规划与资源配置。\n【知识点拓展】枢纽机场承担中转集散功能；干线机场连接省会及重要城市；支线机场服务中小城市。"},{"id":"ch5-s10","chapter":"ch5","type":"single","stem":"下列机场《民用航空法》未作调整的是（   ）","options":["运输机场","通用机场","军民合用机场中的民用部分","临时机场"],"answer":3,"exp":"《民用航空法》第53条明确规定，民用机场不包括临时机场；运输机场、通用机场以及军民合用机场中的民用部分均属调整范围。\n【知识点拓展】临时机场多用于抢险救灾、工程施工等短期需要，不具备长期运营条件，故被排除。"},{"id":"ch5-s11","chapter":"ch5","type":"single","stem":"根据民用机场的容量不同，还可将其分为（   ）","options":["大型枢纽机场、干线和支线机场","运输机场和通用机场","国际机场和国内机场","拥挤机场和备用机场"],"answer":3,"exp":"按机场容量和运行饱和程度，可分为拥挤机场和备用机场：拥挤机场指容量接近或达到饱和、需要实施流量管理的机场；备用机场用于航班备降、分流。\n【知识点拓展】容量管理是航班时刻分配和流量管理的基础，拥挤机场通常实施航班时刻协调制度。"},{"id":"ch6-s1","chapter":"ch6","type":"single","stem":"空中交通管制单位旨在提供有助于安全和有效地实施飞行的情报和建议的服务是","options":["告警服务","空中交通咨询服务","进近管制服务","飞行情报服务"],"answer":3,"exp":"飞行情报服务是向航空器提供有助于安全和有效实施飞行的情报和建议，包括机场、航路、气象、导航设施等信息。\n【知识点拓展】空中交通服务包括空中交通管制服务、飞行情报服务和告警服务三类；进近管制属管制服务的组成部分。"},{"id":"ch6-s2","chapter":"ch6","type":"single","stem":"空中交通管制单位旨在当民用航空器需要搜寻援救时，通知有关部门，并根据要求协助该有关部门进行搜寻援救的服务是","options":["告警服务","空中交通咨询服务","进近管制服务","飞行情报服务"],"answer":0,"exp":"告警服务的职责是：当航空器需要搜寻援救时，通知有关搜寻援救协调中心，并根据要求协助其开展搜寻援救工作。\n【知识点拓展】告警服务与飞行情报服务相区别：前者针对紧急情况，后者提供日常飞行信息。"},{"id":"ch6-s3","chapter":"ch6","type":"single","stem":"下列关于空中交通管制服务和防空管制服务的区别，说法正确的是","options":["空中交通管制服务兼顾军民性质","防空管制服务兼顾军民性质","空中交通管制服务和防空管制服务均兼有军民性质","空中交通管制服务是民用性质，防空管制则是军用性质"],"answer":3,"exp":"空中交通管制服务面向民用航空活动，属民用性质；防空管制服务是国家防空体系的组成部分，属军用性质。二者目的、主体和法律依据不同。\n【知识点拓展】我国空管实行“军民融合、统一管制”体制，但服务性质和法律关系仍须区分，避免混淆。"},{"id":"ch6-s4","chapter":"ch6","type":"single","stem":"下列规范性文件中，被称为我国“国家空中航行法”的法规是","options":["《中华人民共和国民用航空法》","《中华人民共和国飞行基本规则》","《中国民用航空飞行规则》","《中国民用航空空中交通管理规则》"],"answer":1,"exp":"《飞行基本规则》统一规范我国境内的一切飞行活动，包括飞行管制、机场区域飞行、目视与仪表飞行规则等，被称为我国的“国家空中航行法”。\n【知识点拓展】该规则由国务院、中央军委联合制定，体现军民航空域统一管理的需要。"},{"id":"ch7-s1","chapter":"ch7","type":"single","stem":"按照航空运输的性质，可把航空运输合同分为","options":["国内航空运输合同和国际航空运输合同","航空旅客运输合同、航空行李运输合同和航空货物运输合同","定期航空运输合同和不定期航空运输合同","空海联运合同、空陆联运合同和空陆海联运合同"],"answer":0,"exp":"按运输性质（是否跨越国境），航空运输合同分为国内航空运输合同和国际航空运输合同，二者的法律适用和责任制度不同。\n【知识点拓展】国际航空运输的认定采“出发地—目的地—约定经停地”标准，不以航空器国籍或航线是否飞经外国为准。"},{"id":"ch7-s2","chapter":"ch7","type":"single","stem":"依航空运输的对象为标准，可将航空运输合同分成","options":["国内航空运输合同和国际航空运输合同","航空旅客运输合同、航空行李运输合同和航空货物运输合同","定期航空运输合同和不定期航空运输合同","空海联运合同、空陆联运合同和空陆海联运合同"],"answer":1,"exp":"以运输对象为标准，航空运输合同分为旅客运输合同、行李运输合同和货物运输合同，分别适用不同的凭证与责任规则。\n【知识点拓展】旅客运输以客票为凭证，行李运输以行李票为凭证，货物运输以航空货运单为凭证。"},{"id":"ch7-s3","chapter":"ch7","type":"single","stem":"申请人申请公共航空运输企业经营许可，应当提交相应的文件和资料一式","options":["两份","三份","四份","五份"],"answer":1,"exp":"《公共航空运输企业经营许可规定》要求申请人提交的文件、资料一式三份，分别用于受理、审查和归档。\n【知识点拓展】经营许可申请还须提交企业章程、资信证明、航空器购置或租赁方案、人员资质等材料。"},{"id":"ch7-s4","chapter":"ch7","type":"single","stem":"依是否有延伸服务为标准，可将航空运输合同分为","options":["国内航空运输合同和国际航空运输合同","航空旅客运输合同、航空行李运输合同和航空货物运输合同","定期航空运输合同和不定期航空运输合同","空海联运合同、空陆联运合同和空陆海联运合同"],"answer":3,"exp":"以是否包含延伸服务（多式联运）为标准，航空运输合同分为单一航空运输合同与空海、空陆、空陆海联运合同。\n【知识点拓展】多式联运合同的责任分担适用《民法典》及国际公约关于多式联运的规定，须明确各运输区段的责任主体。"},{"id":"ch7-s5","chapter":"ch7","type":"single","stem":"在我国，有权颁发公共航空运输企业申请领取经营许可证的机构是","options":["县级以上地方人民政府","省级人民政府","国务院","国务院民用航空主管部门"],"answer":3,"exp":"《民用航空法》规定，设立公共航空运输企业须经国务院民用航空主管部门审查批准，由其颁发公共航空运输企业经营许可证。\n【知识点拓展】取得经营许可证后，企业还须办理工商登记、运行合格审定等手续，方可投入运营。"},{"id":"ch7-s6","chapter":"ch7","type":"single","stem":"经国务院民用航空主管部门认可的筹建公共航空运输企业的有效期限为","options":["6个月","1年","2年","3年"],"answer":2,"exp":"《公共航空运输企业经营许可规定》明确，经批准的筹建期限为2年；逾期未完成筹建的，筹建资格失效。\n【知识点拓展】筹建期内企业须完成航空器购置或租赁、人员配备、手册编制等准备工作，方可申请经营许可。"},{"id":"ch8-s1","chapter":"ch8","type":"single","stem":"下列国际航空私法公约，取消了客票制裁规则的是","options":["1999年《蒙特利尔公约》","1955年《海牙议定书》","1929年《华沙公约》","1971年《危地马拉议定书》"],"answer":0,"exp":"1999年《蒙特利尔公约》取消了华沙体制下的“客票制裁”规则：承运人未出具客票、行李票或货运单，不影响运输合同的存在与效力，也不得因此免除或限制承运人责任。\n【知识点拓展】华沙公约原规定，承运人未交付客票等凭证的，不得援引责任限额；这一制裁规则给旅客索赔带来障碍，1999年公约予以废除。"},{"id":"ch8-s2","chapter":"ch8","type":"single","stem":"1929年《华沙公约》规定承运人的归责原则是","options":["过失责任制","严格责任制","推定过失责任制","无过错责任制"],"answer":2,"exp":"华沙公约采推定过失责任制：旅客或托运人证明损害发生在航空运输期间，即推定承运人有过失；承运人可通过证明已采取一切必要措施或不可能采取措施而免责。\n【知识点拓展】1999年《蒙特利尔公约》确立“双梯度”责任：第一梯度为无过错责任（限额内），第二梯度为推定过失责任（限额外）。"},{"id":"ch8-s3","chapter":"ch8","type":"single","stem":"下列国际航空公约，不属于华沙体制的是","options":["1929年《华沙公约》","1955年《海牙议定书》","1961年《瓜达拉哈拉公约》","2010年《北京公约》"],"answer":3,"exp":"华沙体制由1929年华沙公约及其后续修订文件（海牙议定书、瓜达拉哈拉公约、危地马拉议定书、蒙特利尔议定书等）构成。2010年《北京公约》是航空刑事公约，属航空刑法领域，不属华沙体制。\n【知识点拓展】2010年《北京公约》与《北京议定书》分别处理非法劫持航空器、危害民航安全等新型犯罪行为。"},{"id":"ch8-s4","chapter":"ch8","type":"single","stem":"下列国际航空公约，不属于华沙体制的是","options":["1929年《华沙公约》","1955年《海牙议定书》","1971年《危地马拉议定书》","2001年《移动设备国际利益公约有关特定航空器设备问题的议定书》"],"answer":3,"exp":"2001年《开普敦公约》及其《航空器设备议定书》建立航空器国际担保利益登记制度，属航空器融资与担保领域，不属华沙体制。A、B、C均为华沙体制的组成部分。\n【知识点拓展】《开普敦公约》设立国际登记处，规定航空器机身、发动机、直升机的国际利益登记与优先顺位。"},{"id":"ch10-s1","chapter":"ch10","type":"single","stem":"下列航空活动不属于通用航空范畴的是","options":["从事工、农、林、渔和建筑业的作业飞行","从事教育训练、文化体育方面的飞行活动","从事医疗卫生、抢险救灾、气象探测、海洋监测、科学实验的飞行活动","金正恩乘坐中国国航专机到新加坡参加和特朗普的会谈"],"answer":3,"exp":"通用航空是指使用民用航空器从事公共航空运输以外的民用航空活动，包括工业、农业、林业、渔业和建筑业作业飞行，以及医疗卫生、抢险救灾、气象探测、海洋监测、科学实验、教育训练、文化体育等飞行。金正恩乘坐国航专机属国家事务性质的专机飞行，不属于通用航空。\n【知识点拓展】《民用航空法》第145条对通用航空作了界定；通用航空与公共航空运输的区分标准在于是否面向公众提供运输服务。"},{"id":"ch10-s2","chapter":"ch10","type":"single","stem":"判断旅客是否属于“上下航空器过程中”，司法实践中有“三重标准说”，核心是","options":["活动性质","位置因素","控制因素","时间因素"],"answer":2,"exp":"“三重标准说”从活动性质、位置因素和控制因素三方面判断旅客是否处于上下航空器过程中，其中控制因素是核心：旅客是否已处于承运人的控制之下，是判断承运人是否承担责任的关键。\n【知识点拓展】旅客在登机桥、摆渡车、安检区等区域受伤时，法院常以承运人是否实际控制该区域、是否尽到安全保障义务来认定责任。"},{"id":"ch11-s1","chapter":"ch11","type":"single","stem":"1952年《罗马公约》首次创设了航空器在“飞行中”的范围，根据该公约的规定，下列有关航空器在“飞行中”的论述，正确的是","options":["对于重于空气的航空器，飞行中是指为飞行关闭外部全部舱门，到为下客卸货而打开任一舱门的期间","对于重于空气的航空器，飞行中是指为飞行而使用动力时起到冲程结束的期间","对于轻于空气的航空器，飞行中是指为飞行而使用动力时起到冲程结束的期间","该公约规定航空器仅指重于空气的航空器"],"answer":1,"exp":"1952年《罗马公约》第1条规定，航空器“飞行中”是指自为实际起飞而使用动力时起，至着陆冲程终了时止。B项表述符合该定义；A项是1963年《东京公约》的定义，C项对轻于空气的航空器表述错误，D项错误。\n【知识点拓展】罗马公约调整航空器对地（水）面第三人的损害赔偿责任；其“飞行中”定义与东京公约、民航法第157条的定义不同，须区分适用场景。"},{"id":"ch11-s2","chapter":"ch11","type":"single","stem":"民航法规定对第三人损害赔偿诉讼时效期为2年，自损害发生之日起计算；但是，在任何情况下，时效期间不得超过自损害发生之日起","options":["3年","4年","5年","6年"],"answer":3,"exp":"《民用航空法》规定，对第三人损害赔偿的诉讼时效期间为2年，自损害发生之日起计算；但在任何情况下，时效期间不得超过自损害发生之日起6年。\n【知识点拓展】6年为最长保护期间，不适用中止、中断；超过6年的，受害人丧失胜诉权。"},{"id":"ch11-s3","chapter":"ch11","type":"single","stem":"下列国际航空公约中，有关航空器在飞行中的说法，正确的是","options":["1952年《罗马公约》首先创制了航空器在飞行中的期间","1963年《东京公约》首先创制了航空器在飞行中的期间","1970年《海牙公约》首先创制了航空器在飞行中的期间","1971年《蒙特利尔公约》首先创制了航空器在飞行中的期间"],"answer":0,"exp":"1952年《罗马公约》首次以国际公约形式界定航空器“飞行中”的期间（自使用动力起飞至着陆冲程终了）。东京公约、海牙公约、蒙特利尔公约虽也涉及“飞行中”，但晚于罗马公约。\n【知识点拓展】本题与第十三章第3题重复，属课件编排重复，答案一致。"},{"id":"ch11-s4","chapter":"ch11","type":"single","stem":"《民用航空法》规定，对第三人损害赔偿诉讼时效期为","options":["5年，自损害发生之日起计算","4年，自损害发生之日起计算","3年，自损害发生之日起计算","2年，自损害发生之日起计算"],"answer":3,"exp":"《民用航空法》规定，对第三人损害赔偿的诉讼时效期间为2年，自损害发生之日起计算；最长不超过6年。\n【知识点拓展】该时效期间短于《民法典》一般诉讼时效3年，体现航空损害赔偿关系的特殊性。"},{"id":"ch11-s5","chapter":"ch11","type":"single","stem":"对1952年《罗马公约》进行现代化和一体化的国际航空公约是","options":["2001年《移动设备国际利益公约有关航空器特定设备问题议定书》","2009年《关于航空器对第三方造成损害的赔偿责任公约》","1999年《统一国际航空运输某些规则的公约》","2010年《制止与国际民用航空有关的非法行为的公约》"],"answer":1,"exp":"2009年《关于航空器对第三方造成损害的赔偿责任公约》对1952年《罗马公约》进行现代化和一体化，建立了新的第三方损害赔偿责任体系。\n【知识点拓展】该公约尚未生效，但其确立的严格责任、责任限额和强制保险制度对各国立法影响深远。"},{"id":"ch11-s6","chapter":"ch11","type":"single","stem":"民用航空器在公海上空对水面第三人的损害赔偿，适用","options":["民用航空器国籍登记国法律","受理案件的法院所在地法律","侵权行为地法律","最密切联系地法律"],"answer":1,"exp":"《民用航空法》涉外民事关系法律适用部分规定，民用航空器在公海上空对水面第三人的损害赔偿，适用受理案件的法院所在地法律。公海不属于任何国家领土，侵权行为地难以确定，故以法院地法为准。\n【知识点拓展】该规则属特殊侵权法律适用规则，与一般侵权适用侵权行为地法不同。"},{"id":"ch11-s7","chapter":"ch11","type":"single","stem":"民用航空法规定，对第三人损害赔偿诉讼时效期为","options":["6个月","1年","2年","3年"],"answer":2,"exp":"与第4题同源：对第三人损害赔偿的诉讼时效期间为2年，自损害发生之日起计算，最长不超过6年。\n【知识点拓展】注意区分：航空运输承运人责任的诉讼时效为2年；对第三人损害赔偿亦为2年，但起算点和最长期间不同。"},{"id":"ch11-s8","chapter":"ch11","type":"single","stem":"1952年《罗马公约》规定，对第三人造成损害的赔偿主体是","options":["民用航空器的经营人","民用航空器的所有权人","民用航空器的抵押权人","民用航空器的优先权人"],"answer":0,"exp":"1952年《罗马公约》以航空器经营人为责任主体：经营人对飞行中的航空器造成的地（水）面第三人损害承担赔偿责任。\n【知识点拓展】经营人指以自己的名义使用航空器的人，不一定是所有权人；这一规则适应了航空器融资租赁、干租等所有权与经营权分离的实践。"},{"id":"ch12-s1","chapter":"ch12","type":"single","stem":"根据我国民用航空法的规定，航空旅客人身意外伤害险的保险责任止于","options":["被保险人到达机场通过安全检查时","被保险人抵达目的港","被保险人抵达目的港走出所乘航班班机的舱门时","被保险人抵达目的港抵达机场建筑某一安全地带时"],"answer":2,"exp":"航空旅客人身意外伤害保险的保险期间，自被保险人踏入所乘航班班机的舱门时起，至飞抵目的港走出舱门时止。故保险责任止于旅客走出舱门时。\n【知识点拓展】该期间覆盖旅客在航空器内及上下机过程中的风险，不包括候机楼、安检区等地面区域。"},{"id":"ch12-s2","chapter":"ch12","type":"single","stem":"由于空中交通管制员的过失导致航空器事故造成人员伤亡或财产损失应承担赔偿责任的保险，被称为是","options":["航空器试飞保险","机组人员意外伤害险","空中交通管制员责任险","航空产品责任险"],"answer":2,"exp":"空中交通管制员责任险承保因管制员过失导致航空器事故、造成人员伤亡或财产损失时，管制单位依法应承担的赔偿责任。\n【知识点拓展】航空责任险还包括机场责任险、航空器制造人责任险、地面第三人责任险等，共同构成航空保险体系。"},{"id":"ch12-s3","chapter":"ch12","type":"single","stem":"航空旅客人身意外伤害险的保险期间始于","options":["旅客达到机场通过安检时","旅客在侯机区等候登机时","旅客检票时","旅客后脚跨入民用航空器时"],"answer":3,"exp":"航空旅客人身意外伤害保险的保险期间自旅客踏入所乘航班班机的舱门时起算，即“后脚跨入民用航空器时”，至飞抵目的港走出舱门时止。\n【知识点拓展】“踏入舱门”以旅客身体完全进入航空器为标志，与“通过安检”“候机”“检票”相区别。"},{"id":"ch12-s4","chapter":"ch12","type":"single","stem":"下列航空保险属于自愿保险的有","options":["航空旅客人身意外伤害险","航空旅客运输法定责任险","航空货物运输法定责任险","航空地面第三人责任险"],"answer":0,"exp":"航空旅客人身意外伤害险由旅客自愿投保，属自愿保险；航空旅客运输法定责任险、航空货物运输法定责任险、航空地面第三人责任险均属强制保险。\n【知识点拓展】强制保险的目的在于保障受害人及时获赔；自愿保险则满足旅客、货主等主体的个性化风险保障需求。"},{"id":"ch12-s5","chapter":"ch12","type":"single","stem":"和一般保险相比，航空保险具有","options":["保险金额高，再保和共保必不可少","再保和共保几乎没有","自愿保险少，强制保险多","保险金额低"],"answer":0,"exp":"航空保险标的价值高、风险集中，单一保险人难以独立承保，故保险金额高，再保险和共保必不可少。\n【知识点拓展】航空保险还具有国际性强、技术要求高、条款专业化程度高等特点；强制保险与自愿保险并存。"},{"id":"ch13-s1","chapter":"ch13","type":"single","stem":"首次明确规定，航空器登记国对在本国登记的航空器内的犯罪和行为有管辖权的国际航空公约是","options":["1963年《东京公约》","1970年《海牙公约》","1971年《蒙特利尔公约》","2010年《北京公约》"],"answer":0,"exp":"1963年《东京公约》首次确立航空器登记国的刑事管辖权：航空器登记国有权对航空器内发生的犯罪和行为行使管辖，同时不排除其他国家依国内法行使管辖。\n【知识点拓展】东京公约还规定机长对航空器内犯罪行为的处置权，以及缔约国之间的引渡与合作义务。"},{"id":"ch13-s2","chapter":"ch13","type":"single","stem":"2010年《北京议定书》修订的是下列哪一个国际刑法公约？","options":["2010年《北京公约》","1971年《蒙特利尔公约》","1970年《海牙公约》","1963年《东京公约》"],"answer":1,"exp":"2010年《北京议定书》是对1971年《蒙特利尔公约》的修订，将危害民用航空安全的新型行为犯罪化，并扩展了管辖权。\n【知识点拓展】《北京公约》则是在1970年《海牙公约》和1971年《蒙特利尔公约》基础上制定的新公约，二者常被混称，须注意区分。"},{"id":"ch13-s3","chapter":"ch13","type":"single","stem":"下列国际航空公约中，有关航空器在飞行中的说法，正确的是","options":["1952年《罗马公约》首先创制了航空器在飞行中的期间","1963年《东京公约》首先创制了航空器在飞行中的期间","1970年《海牙公约》首先创制了航空器在飞行中的期间","1971年《蒙特利尔公约》首先创制了航空器在飞行中的期间"],"answer":0,"exp":"1952年《罗马公约》首次创制航空器“飞行中”的期间；东京公约虽也界定“飞行中”，但晚于罗马公约，且其定义（关闭舱门至打开舱门）适用于刑事管辖。\n【知识点拓展】本题与第十一章第3题重复，属课件编排重复，答案一致。"},{"id":"ch13-s4","chapter":"ch13","type":"single","stem":"2014年《蒙特利尔议定书》是对下列哪一个国际航空公约的修订","options":["1952年《罗马公约》","1963年《东京公约》","1970年《海牙公约》","1971年《蒙特利尔公约》"],"answer":1,"exp":"2014年《蒙特利尔议定书》是对1963年《东京公约》的修订，扩大了航空器内犯罪行为的管辖范围，并完善了机长处置权与降落地国义务。\n【知识点拓展】该议定书针对东京公约实施中的不足，增加了对航空器内严重犯罪的管辖和执法合作机制。"},{"id":"ch13-s5","chapter":"ch13","type":"single","stem":"下列有关劫持航空器罪的犯罪构成的说法，正确的是","options":["犯罪主体是特殊主体","犯罪主观方面只能是故意","该犯罪是结果犯","航空人员不能称为此罪的犯罪主体"],"answer":1,"exp":"劫持航空器罪（《刑法》第121条）在主观方面只能是故意，且具有劫持航空器的目的；主体为一般主体，航空人员亦可构成；该罪为行为犯，只要实施劫持行为即构成既遂，不要求结果发生。\n【知识点拓展】劫持航空器罪属危害公共安全罪，法定刑极重；致人重伤、死亡或使航空器遭受严重破坏的，可处死刑。"}]};
+const KEY = "flylaw_bank_v1";
+const LS = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+
+const ALL = DATA.questions;
+const CHAPS = DATA.meta.chapters;
+const TYPES = DATA.meta.types;
+const CHAP_NAME = {};
+CHAPS.forEach(c => CHAP_NAME[c.id] = c.name.replace(/^第\d+章\s*/, ""));
+const TYPE_NAME = {};
+TYPES.forEach(t => TYPE_NAME[t.id] = t.name);
+const LETTERS = "ABCDE";
+const EXAM = Object.assign({ minutes: 20, parts: [{ type: "single", n: 18 }, { type: "multi", n: 2 }] }, DATA.meta.exam || {});
+const EXAM_MIN = EXAM.minutes;
+const EXAM_MS = EXAM_MIN * 60000;
+const EXAM_N = EXAM.parts.reduce((s, p) => s + p.n, 0);
+
+/* 需要「整句记忆」的题：
+   ① 由填空题改造而来（选项就是原填空的完整答案）；
+   ② 正确选项本身是一整段话/一长串要素，只记关键词会选错。 */
+const MEMO_KIND = {};
+if (!DATA.meta.noMemo) ALL.forEach(q => {
+  if (q.note) { MEMO_KIND[q.id] = "fill"; return; }
+  if (q.type === "judge") return;
+  const idxs = Array.isArray(q.answer) ? q.answer : [q.answer];
+  const text = idxs.map(i => q.options[i] || "").join("");
+  if (text.length >= 14) MEMO_KIND[q.id] = "long";
+});
+const MEMO_TIP = {
+  fill: "本题由填空题改造：正确选项就是原填空题的答案，需要整句逐字记住，不能只记关键词。",
+  long: "本题正确选项是一段完整表述（多个要素/长句），答题时要能完整复述，不能只认关键词。"
+};
+
+const DEFAULT = { ans: {}, stars: {}, wrongBook: {}, cur: null, chapter: "all", type: "all",
+  mode: "seq", seed: 20261122, theme: "auto", search: "", autoNext: true, exam: null };
+let state = JSON.parse(JSON.stringify(DEFAULT));
+try {
+  const raw = LS && LS.getItem(KEY);
+  if (raw) state = Object.assign(state, JSON.parse(raw));
+} catch (e) { /* 存档损坏则用默认值 */ }
+if (!state.ans) state.ans = {};
+if (!state.stars) state.stars = {};
+if (!state.wrongBook) {
+  /* 旧存档没有错题本，用「答错过」的题补一份 */
+  state.wrongBook = {};
+  Object.keys(state.ans).forEach(id => { if (state.ans[id].r === 0) state.wrongBook[id] = true; });
+}
+state.search = "";
+
+const $ = s => document.querySelector(s);
+let selSet = null;          // 多选题临时选择
+let autoTimer = null;
+const sessionAns = new Set(); // 本次打开页面里已经作答过的题（错题本模式下用来区分「重刷」和「已答」）
+let clockTimer = null;
+
+function save() {
+  try { LS && LS.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function wbHas(id) { return !!state.wrongBook[id]; }
+
+function memoKind(q) { return MEMO_KIND[q.id] || ""; }
+
+function hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+function list() {
+  let arr = ALL;
+  if (state.mode === "wrong") arr = arr.filter(q => wbHas(q.id));
+  if (state.mode === "star") arr = arr.filter(q => state.stars[q.id]);
+  if (state.mode === "memo") arr = arr.filter(q => memoKind(q));
+  if (state.chapter !== "all") arr = arr.filter(q => q.chapter === state.chapter);
+  if (state.type !== "all") arr = arr.filter(q => q.type === state.type);
+  const kw = state.search.trim();
+  if (kw) {
+    arr = arr.filter(q => q.stem.indexOf(kw) >= 0 || q.options.some(o => o.indexOf(kw) >= 0));
+  }
+  if (state.mode === "random") {
+    arr = arr.slice().sort((a, b) => hash(a.id + state.seed) - hash(b.id + state.seed));
+  }
+  return arr;
+}
+
+function stats() {
+  const ids = Object.keys(state.ans);
+  let right = 0, judged = 0;
+  ids.forEach(id => {
+    const r = state.ans[id].r;
+    if (r === 1 || r === 0) { judged++; if (r === 1) right++; }
+  });
+  return { done: ids.length, judged, right,
+    wrong: Object.keys(state.wrongBook).length,
+    star: Object.keys(state.stars).filter(k => state.stars[k]).length };
+}
+
+function refreshStats() {
+  const s = stats();
+  $("#s-done").textContent = s.done;
+  $("#s-total").textContent = ALL.length;
+  $("#s-acc").textContent = s.judged ? Math.round(s.right / s.judged * 100) + "%" : "—";
+  $("#s-wrong").textContent = s.wrong;
+  $("#s-star").textContent = s.star;
+  $("#bar").style.width = (s.done / ALL.length * 100).toFixed(1) + "%";
+}
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+/* ============ 练习模式 ============ */
+function render() {
+  refreshStats();
+  if (state.mode === "exam") { renderExam(); return; }
+  $("#exam-card").hidden = true;
+  $("#card").hidden = false;
+
+  const arr = list();
+  if (!arr.length) {
+    $("#card").hidden = true;
+    $("#empty").hidden = false;
+    $("#empty").textContent = state.mode === "wrong" ? "错题本还是空的 —— 做错的题会自动进来，也可以点题卡右上角的「＋ 错题本」手动加入。"
+      : state.mode === "star" ? "还没有收藏的题目，点题目右上角的 ☆ 就能收藏。"
+      : state.mode === "memo" ? "当前筛选下没有需要整句记忆的题目。"
+      : state.search ? "没有匹配的题目，换个关键词试试。"
+      : "当前筛选下没有题目。";
+    return;
+  }
+  $("#empty").hidden = true;
+  $("#card").hidden = false;
+
+  let i = arr.findIndex(q => q.id === state.cur);
+  if (i < 0) {
+    const fresh = arr.findIndex(q => !state.ans[q.id]);
+    i = fresh >= 0 ? fresh : 0;
+  }
+  const q = arr[i];
+  state.cur = q.id;
+
+  $("#q-no").textContent = (i + 1) + " / " + arr.length;
+  $("#q-chap").textContent = CHAP_NAME[q.chapter] || q.chapter;
+  $("#q-type").textContent = TYPE_NAME[q.type] || q.type;
+
+  const kind = memoKind(q);
+  const memoTag = $("#q-memo");
+  memoTag.hidden = !kind;
+  memoTag.textContent = kind === "fill" ? "填空改编 · 整句记忆" : kind ? "长答案 · 整句记忆" : "";
+  const tip = $("#memo-tip");
+  if (kind) { tip.hidden = false; tip.textContent = MEMO_TIP[kind]; }
+  else { tip.hidden = true; tip.textContent = ""; }
+
+  $("#stem").textContent = q.stem;
+  const star = $("#q-star");
+  star.textContent = state.stars[q.id] ? "★" : "☆";
+  star.classList.toggle("on", !!state.stars[q.id]);
+
+  const inWB = wbHas(q.id);
+  const wbBtn = $("#q-wb");
+  wbBtn.textContent = inWB ? "✓ 错题本" : "＋ 错题本";
+  wbBtn.classList.toggle("on", inWB);
+  wbBtn.title = inWB ? "点击移出错题本" : "点击加入错题本";
+
+  const skim = state.mode === "skim";
+  const rec = state.ans[q.id];
+  /* 错题本模式：只要本次打开页面后还没答过，就当成新题，可以重刷 */
+  const retryable = state.mode === "wrong" && !sessionAns.has(q.id);
+  const answered = !!rec && !skim && !retryable;
+  const reveal = skim || answered;
+  const picked = answered ? rec.p : null;
+
+  const box = $("#opts");
+  box.textContent = "";
+  q.options.forEach((text, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button"; b.dataset.idx = idx;
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = q.type === "judge" ? (idx === 0 ? "✓" : "✗") : LETTERS[idx];
+    const sp = document.createElement("span");
+    sp.className = "txt";
+    sp.textContent = text;
+    b.append(k, sp);
+    if (reveal) {
+      b.disabled = true;
+      const isRight = q.type === "multi" ? q.answer.indexOf(idx) >= 0 : q.answer === idx;
+      const isPick = Array.isArray(picked) ? picked.indexOf(idx) >= 0 : picked === idx;
+      if (isRight) b.classList.add("right");
+      else if (isPick) b.classList.add("wrong");
+      if (isRight && kind) {
+        const mf = document.createElement("span");
+        mf.className = "memoflag";
+        mf.textContent = kind === "fill" ? "填空答案·整句背" : "整句背";
+        mf.title = kind === "fill"
+          ? "此选项就是原填空题的答案，需整句逐字记住"
+          : "此选项是一段完整表述，需整句记住";
+        b.appendChild(mf);
+      }
+    }
+    b.addEventListener("click", () => onPick(q, idx));
+    box.appendChild(b);
+  });
+
+  if (!reveal && q.type === "multi") {
+    if (!selSet || selSet.for !== q.id) selSet = { for: q.id, set: [] };
+    selSet.set.forEach(idx => {
+      const el = box.querySelector('.opt[data-idx="' + idx + '"]');
+      if (el) el.classList.add("sel");
+    });
+  } else {
+    selSet = null;
+  }
+
+  const fb = $("#fb");
+  fb.textContent = "";
+  if (answered) {
+    if (rec.r === null || rec.r === undefined) {
+      fb.append(ansLine(q, "已显示答案"));
+    } else if (rec.r === 1) {
+      const ok = document.createElement("span");
+      ok.className = "ok"; ok.textContent = "✓ 回答正确";
+      fb.append(ok, ansLine(q, ""));
+    } else {
+      const bad = document.createElement("span");
+      bad.className = "bad"; bad.textContent = "✗ 回答错误";
+      fb.append(bad, ansLine(q, ""));
+    }
+  }
+
+  showExp(q, reveal);
+
+  $("#confirm").hidden = !(q.type === "multi" && !reveal);
+  $("#confirm").disabled = !(selSet && selSet.set.length);
+  $("#peek").hidden = reveal || state.mode === "skim";
+  $("#prev").disabled = i === 0;
+  $("#next").disabled = i === arr.length - 1;
+
+  const card = $("#card");
+  card.classList.remove("anim");
+  card.classList.add("anim");
+}
+
+function showExp(q, reveal) {
+  const box = $("#exp");
+  if (!reveal || !q.exp) { box.hidden = true; box.textContent = ""; return; }
+  box.hidden = false;
+  box.textContent = "";
+  const b = document.createElement("b");
+  b.textContent = "解析：";
+  box.append(b, document.createTextNode ? document.createTextNode(q.exp) : q.exp);
+}
+
+function ansLine(q, prefix) {
+  const span = document.createElement("span");
+  span.className = "ans";
+  const idxs = Array.isArray(q.answer) ? q.answer : [q.answer];
+  const label = idxs.map(i => LETTERS[i] + ". " + q.options[i]).join("；");
+  span.textContent = (prefix ? prefix + " " : "") + "正确答案：" + label;
+  return span;
+}
+
+function onPick(q, idx) {
+  if (state.mode === "skim") return;
+  if (state.mode === "exam") { examPick(idx); return; }
+  if (state.ans[q.id] && !(state.mode === "wrong" && !sessionAns.has(q.id))) return;
+  if (q.type === "multi") {
+    const sel = selSet && selSet.for === q.id ? selSet : (selSet = { for: q.id, set: [] });
+    const at = sel.set.indexOf(idx);
+    if (at >= 0) sel.set.splice(at, 1); else sel.set.push(idx);
+    const el = document.querySelector('.opt[data-idx="' + idx + '"]');
+    if (el) el.classList.toggle("sel", sel.set.indexOf(idx) >= 0);
+    $("#confirm").disabled = sel.set.length === 0;
+    return;
+  }
+  judge(q, idx);
+}
+
+function judge(q, picked) {
+  let right;
+  if (q.type === "multi") {
+    const a = (Array.isArray(picked) ? picked : [picked]).slice().sort((x, y) => x - y);
+    const b = q.answer.slice().sort((x, y) => x - y);
+    right = a.length === b.length && a.every((v, i) => v === b[i]);
+  } else {
+    right = picked === q.answer;
+  }
+  state.ans[q.id] = { p: picked, r: right ? 1 : 0 };
+  sessionAns.add(q.id);
+  if (!right) state.wrongBook[q.id] = true;   // 答错自动收入；答对不自动移出，交给用户手动处理
+  save();
+  selSet = null;
+  render();
+  if (right && state.autoNext) {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => step(1), 650);
+  }
+}
+
+$("#confirm").addEventListener("click", () => {
+  const arr = list();
+  const q = arr.find(x => x.id === state.cur);
+  if (!q || !selSet || !selSet.set.length) return;
+  judge(q, selSet.set.slice());
+});
+
+$("#peek").addEventListener("click", () => {
+  const arr = list();
+  const q = arr.find(x => x.id === state.cur);
+  if (!q) return;
+  if (state.ans[q.id] && !(state.mode === "wrong" && !sessionAns.has(q.id))) return;
+  state.ans[q.id] = { p: null, r: null };
+  sessionAns.add(q.id);
+  save(); render();
+});
+
+$("#q-wb").addEventListener("click", () => {
+  if (!state.cur) return;
+  const on = !wbHas(state.cur);
+  if (on) state.wrongBook[state.cur] = true; else delete state.wrongBook[state.cur];
+  save(); refreshStats(); render();
+  toast(on ? "已加入错题本" : "已移出错题本");
+});
+
+$("#q-star").addEventListener("click", () => {
+  if (!state.cur) return;
+  const on = !state.stars[state.cur];
+  state.stars[state.cur] = on;
+  save(); render();
+  toast(on ? "已收藏" : "已取消收藏");
+});
+
+function step(delta) {
+  const arr = list();
+  if (!arr.length) return;
+  let i = arr.findIndex(q => q.id === state.cur);
+  if (i < 0) i = 0;
+  const j = Math.min(arr.length - 1, Math.max(0, i + delta));
+  if (j === i) return;
+  state.cur = arr[j].id;
+  save(); render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#prev").addEventListener("click", () => step(-1));
+$("#next").addEventListener("click", () => step(1));
+
+/* ============ 模拟考试 ============ */
+function pick(pool, n) {
+  const c = pool.slice();
+  for (let i = c.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [c[i], c[j]] = [c[j], c[i]];
+  }
+  return c.slice(0, n);
+}
+
+function startExam() {
+  const ids = [];
+  EXAM.parts.forEach(part => {
+    const pool = ALL.filter(q => q.type === part.type);
+    pick(pool, Math.min(part.n, pool.length)).forEach(q => ids.push(q.id));
+  });
+  state.exam = { ids, ans: {}, idx: 0, startAt: Date.now(),
+    deadline: Date.now() + EXAM_MS, submitted: false, result: null };
+  state.mode = "exam";
+  save(); render();
+}
+
+function examQuestions() {
+  const map = {};
+  ALL.forEach(q => map[q.id] = q);
+  return state.exam.ids.map(id => map[id]).filter(Boolean);
+}
+
+function renderExam() {
+  $("#card").hidden = true;
+  const card = $("#exam-card");
+  card.hidden = false;
+  const ex = state.exam;
+  if (!ex) { startPanel(); return; }
+
+  if (ex.submitted) { renderResult(); return; }
+
+  const qs = examQuestions();
+  $("#ex-title").textContent = "模拟考试 · " + qs.length + " 题";
+  $("#ex-total").textContent = qs.length;
+  const q = qs[Math.min(ex.idx, qs.length - 1)];
+  $("#ex-no").textContent = (ex.idx + 1) + " / " + qs.length;
+  $("#ex-type").textContent = TYPE_NAME[q.type] || q.type;
+  $("#ex-stem").textContent = q.stem;
+
+  const box = $("#ex-opts");
+  box.textContent = "";
+  const picked = ex.ans[q.id];
+  q.options.forEach((text, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button"; b.dataset.idx = idx;
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = q.type === "judge" ? (idx === 0 ? "✓" : "✗") : LETTERS[idx];
+    const sp = document.createElement("span");
+    sp.className = "txt";
+    sp.textContent = text;
+    b.append(k, sp);
+    const isPick = Array.isArray(picked) ? picked.indexOf(idx) >= 0 : picked === idx;
+    if (isPick) b.classList.add("sel");
+    b.addEventListener("click", () => examPick(idx));
+    box.appendChild(b);
+  });
+
+  const answered = Object.keys(ex.ans).length;
+  $("#ex-done").textContent = answered;
+  $("#ex-bar").style.width = (answered / qs.length * 100).toFixed(1) + "%";
+  $("#ex-prev").disabled = ex.idx === 0;
+  $("#ex-next").disabled = ex.idx === qs.length - 1;
+
+  const sheet = $("#ex-sheet");
+  sheet.textContent = "";
+  qs.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.textContent = i + 1;
+    b.className = ex.ans[item.id] ? "done" : "";
+    if (i === ex.idx) b.classList.add("cur");
+    b.addEventListener("click", () => { ex.idx = i; save(); renderExam(); });
+    sheet.appendChild(b);
+  });
+
+  startClock();
+}
+
+function examPick(idx) {
+  const ex = state.exam;
+  if (!ex || ex.submitted) return;
+  const qs = examQuestions();
+  const q = qs[Math.min(ex.idx, qs.length - 1)];
+  if (q.type === "multi") {
+    let cur = ex.ans[q.id] || [];
+    const at = cur.indexOf(idx);
+    cur = at >= 0 ? cur.filter(v => v !== idx) : cur.concat(idx);
+    ex.ans[q.id] = cur.length ? cur.sort((a, b) => a - b) : undefined;
+    if (!cur.length) delete ex.ans[q.id];
+  } else {
+    ex.ans[q.id] = idx;
+  }
+  save(); renderExam();
+}
+
+function startClock() {
+  clearInterval(clockTimer);
+  clockTimer = setInterval(tickClock, 1000);
+  tickClock();
+}
+
+function tickClock() {
+  const ex = state.exam;
+  if (!ex || ex.submitted) { clearInterval(clockTimer); return; }
+  const left = Math.max(0, ex.deadline - Date.now());
+  const m = Math.floor(left / 60000);
+  const s = Math.floor((left % 60000) / 1000);
+  const el = $("#ex-clock");
+  el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  el.classList.toggle("low", left < 120000);
+  if (left <= 0) { toast("时间到，自动交卷"); submitExam(true); }
+}
+
+function submitExam(auto) {
+  const ex = state.exam;
+  if (!ex || ex.submitted) return;
+  if (!auto && !confirm("确定交卷？交卷后不能再修改答案。")) return;
+  const qs = examQuestions();
+  let right = 0;
+  const wrongs = [];
+  qs.forEach(q => {
+    const picked = ex.ans[q.id];
+    if (picked === undefined) { wrongs.push(q.id); return; }
+    const ok = q.type === "multi"
+      ? JSON.stringify(picked.slice().sort((a, b) => a - b)) === JSON.stringify(q.answer.slice().sort((a, b) => a - b))
+      : picked === q.answer;
+    if (ok) right++; else wrongs.push(q.id);
+    state.ans[q.id] = { p: picked, r: ok ? 1 : 0 };
+    if (!ok) state.wrongBook[q.id] = true;
+  });
+  ex.submitted = true;
+  ex.result = { right, total: qs.length, wrongs, used: Math.min(EXAM_MS, Date.now() - ex.startAt) };
+  clearInterval(clockTimer);
+  save(); refreshStats(); renderExam();
+}
+
+function renderResult() {
+  const ex = state.exam;
+  const r = ex.result;
+  $("#ex-stem").textContent = "考试结束";
+  $("#ex-opts").textContent = "";
+  $("#ex-sheet").textContent = "";
+  $("#ex-done").textContent = r.right;
+  $("#ex-clock").textContent = Math.floor(r.used / 60000) + " 分 " + Math.floor((r.used % 60000) / 1000) + " 秒";
+  $("#ex-bar").style.width = (r.right / r.total * 100).toFixed(1) + "%";
+
+  const wrap = $("#ex-opts");
+  const score = document.createElement("div");
+  score.className = "score";
+  score.textContent = r.right + " / " + r.total;
+  const sm = document.createElement("small");
+  sm.textContent = "得分 " + Math.round(r.right / r.total * 100);
+  score.appendChild(sm);
+  wrap.appendChild(score);
+
+  const tip = document.createElement("div");
+  tip.className = "hint";
+  tip.textContent = r.wrongs.length ? "错题已记入错题本，下面可以逐题看解析：" : "全对，太稳了。";
+  wrap.appendChild(tip);
+
+  const map = {};
+  ALL.forEach(q => map[q.id] = q);
+  const listBox = document.createElement("div");
+  listBox.className = "wlist";
+  r.wrongs.forEach(id => {
+    const q = map[id];
+    const item = document.createElement("div");
+    item.className = "witem";
+    const s = document.createElement("div");
+    s.className = "s"; s.textContent = q.stem;
+    const a = document.createElement("div");
+    a.className = "a";
+    a.textContent = "正确答案：" + (Array.isArray(q.answer)
+      ? q.answer.map(i => LETTERS[i] + ". " + q.options[i]).join("；")
+      : LETTERS[q.answer] + ". " + q.options[q.answer]);
+    const y = document.createElement("div");
+    y.className = "y";
+    const p = ex.ans[q.id];
+    y.textContent = p === undefined ? "你未作答" : "你选了：" + (Array.isArray(p)
+      ? p.map(i => LETTERS[i] + ". " + q.options[i]).join("；")
+      : LETTERS[p] + ". " + q.options[p]);
+    item.append(s, a, y);
+    if (q.exp) {
+      const e = document.createElement("div");
+      e.className = "exp";
+      e.textContent = "解析：" + q.exp;
+      item.appendChild(e);
+    }
+    listBox.appendChild(item);
+  });
+  wrap.appendChild(listBox);
+
+  const acts = document.createElement("div");
+  acts.className = "acts";
+  const again = document.createElement("button");
+  again.textContent = "再考一次";
+  again.addEventListener("click", startExam);
+  const back = document.createElement("button");
+  back.textContent = "回到刷题";
+  back.addEventListener("click", () => { state.mode = "seq"; state.exam = null; state.cur = null; save(); syncChips(); render(); });
+  acts.append(again, back);
+  wrap.appendChild(acts);
+}
+
+function startPanel() {
+  /* 考试前的说明页 */
+  const wrap = $("#ex-opts");
+  $("#ex-stem").textContent = "模拟考试说明";
+  $("#ex-no").textContent = "";
+  $("#ex-type").textContent = "";
+  wrap.textContent = "";
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  $("#ex-title").textContent = "模拟考试 · " + EXAM_N + " 题";
+  $("#ex-total").textContent = EXAM_N;
+  $("#ex-clock").textContent = String(EXAM_MIN).padStart(2, "0") + ":00";
+  hint.textContent = "共 " + EXAM_N + " 题："
+    + EXAM.parts.map(p => (TYPE_NAME[p.type] || p.type) + " " + p.n + " 题").join("、")
+    + "，限时 " + EXAM_MIN + " 分钟。"
+    + "交卷后给出得分与错题解析，答题结果会记入统计和错题本。";
+  wrap.appendChild(hint);
+  const acts = document.createElement("div");
+  acts.className = "acts";
+  const start = document.createElement("button");
+  start.textContent = "开始考试";
+  start.addEventListener("click", startExam);
+  const back = document.createElement("button");
+  back.textContent = "返回刷题";
+  back.addEventListener("click", () => { state.mode = "seq"; save(); syncChips(); render(); });
+  acts.append(start, back);
+  wrap.appendChild(acts);
+  $("#ex-sheet").textContent = "";
+  $("#ex-bar").style.width = "0";
+  $("#ex-done").textContent = "0";
+}
+
+$("#btn-exam").addEventListener("click", () => {
+  state.mode = "exam";
+  save(); syncChips();
+  renderExam();   // 无考试→说明页；未交卷→继续作答；已交卷→成绩页
+  refreshStats();
+});
+
+$("#ex-submit").addEventListener("click", () => submitExam(false));
+$("#ex-prev").addEventListener("click", () => {
+  const ex = state.exam;
+  if (ex && ex.idx > 0) { ex.idx--; save(); renderExam(); }
+});
+$("#ex-next").addEventListener("click", () => {
+  const ex = state.exam;
+  const qs = examQuestions();
+  if (ex && ex.idx < qs.length - 1) { ex.idx++; save(); renderExam(); }
+});
+
+/* ============ 统计面板 ============ */
+function openStats() {
+  const body = $("#panel-body");
+  body.textContent = "";
+  const s = stats();
+
+  const head = document.createElement("p");
+  head.className = "hint";
+  head.textContent = "已作答 " + s.done + " / " + ALL.length + " 题，判分 " + s.judged
+    + " 题，正确 " + s.right + " 题（" + (s.judged ? Math.round(s.right / s.judged * 100) : 0)
+    + "%），错题 " + s.wrong + " 题，收藏 " + s.star + " 题。";
+  body.appendChild(head);
+
+  const tbl = document.createElement("table");
+  const hr = document.createElement("tr");
+  ["章节", "已答", "正确", "正确率", ""].forEach(t => {
+    const th = document.createElement("th"); th.textContent = t; hr.appendChild(th);
+  });
+  tbl.appendChild(hr);
+  CHAPS.forEach(c => {
+    const qs = ALL.filter(q => q.chapter === c.id);
+    let done = 0, right = 0;
+    qs.forEach(q => {
+      const a = state.ans[q.id];
+      if (!a) return;
+      done++;
+      if (a.r === 1) right++;
+    });
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    name.textContent = c.name;
+    const d = document.createElement("td"); d.className = "n"; d.textContent = done + "/" + qs.length;
+    const r = document.createElement("td"); r.className = "n"; r.textContent = right;
+    const p = document.createElement("td"); p.className = "n";
+    p.textContent = done ? Math.round(right / done * 100) + "%" : "—";
+    const act = document.createElement("td");
+    const b = document.createElement("button");
+    b.className = "mini ghost";
+    b.textContent = "清空本章";
+    b.addEventListener("click", () => clearChapter(c.id, c.name));
+    act.appendChild(b);
+    tr.append(name, d, r, p, act);
+    tbl.appendChild(tr);
+  });
+  body.appendChild(tbl);
+
+  const t2 = document.createElement("table");
+  const hr2 = document.createElement("tr");
+  ["题型", "已答", "正确", "正确率"].forEach(t => {
+    const th = document.createElement("th"); th.textContent = t; hr2.appendChild(th);
+  });
+  t2.appendChild(hr2);
+  TYPES.forEach(ty => {
+    const qs = ALL.filter(q => q.type === ty.id);
+    let done = 0, right = 0;
+    qs.forEach(q => {
+      const a = state.ans[q.id];
+      if (!a) return;
+      done++;
+      if (a.r === 1) right++;
+    });
+    const tr = document.createElement("tr");
+    const name = document.createElement("td"); name.textContent = ty.name;
+    const d = document.createElement("td"); d.className = "n"; d.textContent = done + "/" + qs.length;
+    const r = document.createElement("td"); r.className = "n"; r.textContent = right;
+    const p = document.createElement("td"); p.className = "n";
+    p.textContent = done ? Math.round(right / done * 100) + "%" : "—";
+    tr.append(name, d, r, p);
+    t2.appendChild(tr);
+  });
+  body.appendChild(t2);
+
+  if (!DATA.meta.noMemo) {
+  const memoCount = ALL.filter(q => memoKind(q)).length;
+  const m = document.createElement("p");
+  m.className = "hint";
+  m.textContent = "全库共 " + memoCount + " 题需要整句记忆（其中由填空题改造 "
+    + ALL.filter(q => memoKind(q) === "fill").length + " 题），可在顶部「整句记忆」里集中背。";
+  body.appendChild(m);
+  }
+
+  $("#panel").classList.add("show");
+}
+
+function clearChapter(cid, cname) {
+  if (!confirm("清空「" + cname + "」的答题记录和错题本条目？收藏不受影响。")) return;
+  ALL.forEach(q => {
+    if (q.chapter !== cid) return;
+    delete state.ans[q.id];
+    delete state.wrongBook[q.id];
+  });
+  save(); refreshStats(); openStats(); render();
+  toast("已清空本记录");
+}
+
+$("#btn-stats").addEventListener("click", openStats);
+$("#panel-close").addEventListener("click", () => $("#panel").classList.remove("show"));
+$("#panel").addEventListener("click", e => { if (e.target.id === "panel") $("#panel").classList.remove("show"); });
+
+/* ============ 工具栏 ============ */
+function fillSelect(sel, items, allLabel, value) {
+  sel.textContent = "";
+  const o0 = document.createElement("option");
+  o0.value = "all"; o0.textContent = allLabel;
+  sel.appendChild(o0);
+  items.forEach(it => {
+    const o = document.createElement("option");
+    o.value = it.id; o.textContent = it.name;
+    sel.appendChild(o);
+  });
+  sel.value = value;
+}
+
+function syncChips() {
+  const chips = document.querySelectorAll("#chips button[data-mode]");
+  chips.forEach(b => b.classList.toggle("on", b.dataset.mode === state.mode));
+  $("#btn-exam").classList.toggle("on", state.mode === "exam");
+}
+
+function syncTools() {
+  fillSelect($("#f-chapter"), CHAPS, "全部章节", state.chapter);
+  fillSelect($("#f-type"), TYPES, "全部题型", state.type);
+  $("#f-theme").value = state.theme;
+  $("#f-auto").checked = state.autoNext !== false;
+  document.documentElement.setAttribute("data-theme", state.theme);
+  syncChips();
+}
+
+$("#f-chapter").addEventListener("change", e => {
+  state.chapter = e.target.value; state.cur = null; save(); render();
+});
+$("#f-type").addEventListener("change", e => {
+  state.type = e.target.value; state.cur = null; save(); render();
+});
+$("#f-search").addEventListener("input", e => {
+  state.search = e.target.value; state.cur = null; render();
+});
+$("#f-theme").addEventListener("change", e => {
+  state.theme = e.target.value;
+  document.documentElement.setAttribute("data-theme", state.theme);
+  save();
+});
+$("#f-auto").addEventListener("change", e => {
+  state.autoNext = e.target.checked;
+  save();
+});
+
+document.querySelectorAll("#chips button[data-mode]").forEach(b => {
+  b.addEventListener("click", () => {
+    state.mode = b.dataset.mode;
+    state.cur = null;
+    /* 每次进入错题本都当成新的一轮：清掉本次会话的作答标记，题目重新可答 */
+    if (state.mode === "wrong") Object.keys(state.wrongBook).forEach(id => sessionAns.delete(id));
+    clearInterval(clockTimer);
+    save(); syncChips(); render();
+  });
+});
+
+$("#reset").addEventListener("click", () => {
+  if (!confirm("清空本机所有答题记录、错题本、收藏和考试记录？此操作不可撤销。")) return;
+  state = JSON.parse(JSON.stringify(DEFAULT));
+  save(); syncTools(); render(); toast("已重置");
+});
+
+/* ============ 键盘 ============ */
+document.addEventListener("keydown", e => {
+  if (state.mode === "exam") return;
+  const arr = list();
+  if (!arr.length) return;
+  const q = arr.find(x => x.id === state.cur) || arr[0];
+  const k = e.key;
+  if (k === "ArrowLeft") { step(-1); return; }
+  if (k === "ArrowRight") { step(1); return; }
+  let idx = -1;
+  if (/^[1-5]$/.test(k)) idx = parseInt(k, 10) - 1;
+  else if (/^[a-eA-E]$/.test(k)) idx = "ABCDE".indexOf(k.toUpperCase());
+  if (idx >= 0 && idx < q.options.length) { e.preventDefault(); onPick(q, idx); }
+});
+
+syncTools();
+render();
+</script>
+</body>
+</html>
